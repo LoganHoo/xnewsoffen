@@ -1,8 +1,9 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flask_restx import Api, Resource
 from config import Config
 from models import db, Article, Category
+from datetime import datetime
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -42,6 +43,24 @@ class ArticleList(Resource):
                         'publishDate': a.publish_date.isoformat() if a.publish_date else None,
                         'viewCount': a.view_count
                     } for a in articles
+                ]
+            }
+        }
+
+@ns.route('/categories')
+class CategoryList(Resource):
+    def get(self):
+        categories = Category.query.all()
+        return {
+            'success': True,
+            'data': {
+                'categories': [
+                    {
+                        'id': c.id,
+                        'name_en': c.name_en,
+                        'name_zh': c.name_zh,
+                        'slug': c.slug
+                    } for c in categories
                 ]
             }
         }
