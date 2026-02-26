@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "home": "首页",
+    "articles": "文章",
+    "categories": "分类",
+    "search": "搜索"
+  },
+  "hero": {
+    "title": "健康脉搏",
+    "subtitle": "你的个人健康旅程伙伴"
+  },
+  "home": {
+    "title": "健康资讯头条",
+    "subtitle": "找到 {count} 篇文章",
+    "categories": "分类浏览",
+    "search": "搜索",
+    "noArticles": "暂无文章",
+    "skipLink": "跳转到主要内容",
+    "footer": "© 2026 健康资讯头条. All rights reserved."
+  },
+  "article": {
+    "notFound": "文章未找到",
+    "backHome": "返回首页",
+    "author": "作者",
+    "publishDate": "发布日期",
+    "viewCount": "浏览",
+    "noContent": "暂无内容"
+  },
+  "category": {
+    "title": "分类浏览",
+    "subtitle": "找到 {count} 个分类",
+    "notFound": "分类未找到",
+    "backList": "返回分类列表",
+    "backHome": "返回首页",
+    "noArticles": "该分类暂无文章",
+    "browseArticles": "浏览文章 →"
+  }
+}

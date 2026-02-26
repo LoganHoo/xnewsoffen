@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "home": "Home",
+    "articles": "Articles",
+    "categories": "Categories",
+    "search": "Search"
+  },
+  "hero": {
+    "title": "HealthPulse",
+    "subtitle": "Your Personal Health Journey Partner"
+  },
+  "home": {
+    "title": "Health News Headlines",
+    "subtitle": "Found {count} articles",
+    "categories": "Browse Categories",
+    "search": "Search",
+    "noArticles": "No articles found",
+    "skipLink": "Skip to main content",
+    "footer": "© 2026 Health News Headlines. All rights reserved."
+  },
+  "article": {
+    "notFound": "Article not found",
+    "backHome": "Back to home",
+    "author": "Author",
+    "publishDate": "Publish date",
+    "viewCount": "Views",
+    "noContent": "No content available"
+  },
+  "category": {
+    "title": "Browse Categories",
+    "subtitle": "Found {count} categories",
+    "notFound": "Category not found",
+    "backList": "Back to categories",
+    "backHome": "Back to home",
+    "noArticles": "No articles in this category",
+    "browseArticles": "Browse articles →"
+  }
+}
