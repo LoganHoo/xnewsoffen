@@ -1,0 +1,362 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - img [ref=e7]
+          - generic [ref=e9]: HealthPulse
+        - generic [ref=e10]:
+          - link "首页" [ref=e11] [cursor=pointer]:
+            - /url: /
+          - button "内容中心" [ref=e13] [cursor=pointer]:
+            - generic [ref=e14]: 内容中心
+            - img [ref=e15]
+          - button "健康工具" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: 健康工具
+            - img [ref=e20]
+          - link "分类浏览" [ref=e22] [cursor=pointer]:
+            - /url: /categories
+        - generic [ref=e23]:
+          - link [ref=e24] [cursor=pointer]:
+            - /url: /search
+            - img [ref=e25]
+          - button [ref=e28] [cursor=pointer]:
+            - img [ref=e29]
+          - button [ref=e33] [cursor=pointer]:
+            - img [ref=e34]
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - img [ref=e47]
+              - generic [ref=e49]: 你的个人健康旅程伙伴
+            - heading "掌控健康， 开启美好生活" [level=1] [ref=e50]:
+              - text: 掌控健康，
+              - text: 开启美好生活
+            - paragraph [ref=e51]: HealthPulse 提供专业的健康内容、实用的健康工具和活跃的健康社区，帮助你实现健康目标，拥有更美好的生活。
+          - generic [ref=e52]:
+            - link "开始健康评估" [ref=e53] [cursor=pointer]:
+              - /url: /tools/health-assessment
+              - generic [ref=e54]: 开始健康评估
+              - img [ref=e55]
+            - link "浏览健康文章" [ref=e57] [cursor=pointer]:
+              - /url: /articles
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - img [ref=e61]
+              - generic [ref=e63]: 运动健身
+            - generic [ref=e64]:
+              - img [ref=e66]
+              - generic [ref=e69]: 营养健康
+            - generic [ref=e70]:
+              - img [ref=e72]
+              - generic [ref=e80]: 心理健康
+        - generic [ref=e83]:
+          - img "健康生活方式" [ref=e84]
+          - generic [ref=e86]:
+            - generic [ref=e87]:
+              - img "User 1" [ref=e88]
+              - img "User 2" [ref=e89]
+              - img "User 3" [ref=e90]
+              - img "User 4" [ref=e91]
+            - generic [ref=e92]:
+              - paragraph [ref=e93]: 加入 10,000+ 健康达人
+              - paragraph [ref=e94]: 一起开启健康旅程
+      - generic [ref=e95]:
+        - generic [ref=e96]: 向下滚动
+        - img [ref=e97]
+    - generic [ref=e100]:
+      - generic [ref=e101]:
+        - heading "为什么选择 HealthPulse" [level=2] [ref=e102]
+        - paragraph [ref=e103]: 我们提供全方位的健康管理解决方案，帮助你实现健康目标，拥有更美好的生活
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - img [ref=e107]
+          - heading "专业健康内容" [level=3] [ref=e109]
+          - paragraph [ref=e110]: 由健康专家撰写的高质量文章和指南，涵盖营养、运动、心理健康等多个领域
+          - link "了解更多" [ref=e111] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e112]: 了解更多
+            - img [ref=e113]
+        - generic [ref=e115]:
+          - img [ref=e117]
+          - heading "实用健康工具" [level=3] [ref=e119]
+          - paragraph [ref=e120]: 健康评估、饮食计划、运动追踪等多种工具，帮助你监测和改善健康状况
+          - link "了解更多" [ref=e121] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e122]: 了解更多
+            - img [ref=e123]
+        - generic [ref=e125]:
+          - img [ref=e127]
+          - heading "个性化饮食计划" [level=3] [ref=e130]
+          - paragraph [ref=e131]: 根据你的健康目标和饮食偏好，生成定制化的饮食计划和食谱推荐
+          - link "了解更多" [ref=e132] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e133]: 了解更多
+            - img [ref=e134]
+        - generic [ref=e136]:
+          - img [ref=e138]
+          - heading "心理健康支持" [level=3] [ref=e146]
+          - paragraph [ref=e147]: 提供心理健康评估、压力管理技巧和情绪调节方法，全方位关注你的健康
+          - link "了解更多" [ref=e148] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e149]: 了解更多
+            - img [ref=e150]
+        - generic [ref=e152]:
+          - img [ref=e154]
+          - heading "活跃健康社区" [level=3] [ref=e159]
+          - paragraph [ref=e160]: 加入健康挑战、参与问答讨论、分享个人经验，与其他健康爱好者互动
+          - link "了解更多" [ref=e161] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e162]: 了解更多
+            - img [ref=e163]
+        - generic [ref=e165]:
+          - img [ref=e167]
+          - heading "专家指导" [level=3] [ref=e170]
+          - paragraph [ref=e171]: 获取健康领域专家的专业建议和指导，解决你的健康疑问
+          - link "了解更多" [ref=e172] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e173]: 了解更多
+            - img [ref=e174]
+    - generic [ref=e177]:
+      - generic [ref=e178]:
+        - heading "健康文章精选集" [level=2] [ref=e179]
+        - paragraph [ref=e180]: 浏览我们精心挑选的健康文章，获取专业的健康知识和实用建议，提升你的健康素养
+      - link "查看更多文章" [ref=e182] [cursor=pointer]:
+        - /url: /articles
+        - generic [ref=e183]: 查看更多文章
+        - img [ref=e184]
+    - generic [ref=e187]:
+      - generic [ref=e188]:
+        - heading "实用健康工具" [level=2] [ref=e189]
+        - paragraph [ref=e190]: 利用我们的健康工具，监测健康数据，制定健康计划，实现健康目标
+      - generic [ref=e191]:
+        - generic [ref=e194]:
+          - img [ref=e196]
+          - heading "健康评估" [level=3] [ref=e199]
+          - paragraph [ref=e200]: 评估你的健康状况，了解潜在健康风险
+          - link "立即使用" [ref=e201] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e202]: 立即使用
+            - img [ref=e203]
+        - generic [ref=e207]:
+          - img [ref=e209]
+          - heading "饮食计划" [level=3] [ref=e212]
+          - paragraph [ref=e213]: 根据你的健康目标生成个性化饮食计划
+          - link "立即使用" [ref=e214] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e215]: 立即使用
+            - img [ref=e216]
+        - generic [ref=e220]:
+          - img [ref=e222]
+          - heading "运动追踪" [level=3] [ref=e224]
+          - paragraph [ref=e225]: 记录和分析你的运动数据，优化运动效果
+          - link "立即使用" [ref=e226] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e227]: 立即使用
+            - img [ref=e228]
+        - generic [ref=e232]:
+          - img [ref=e234]
+          - heading "BMI计算器" [level=3] [ref=e238]
+          - paragraph [ref=e239]: 计算你的身体质量指数，了解体重状况
+          - link "立即使用" [ref=e240] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e241]: 立即使用
+            - img [ref=e242]
+        - generic [ref=e246]:
+          - img [ref=e248]
+          - heading "心理健康评估" [level=3] [ref=e256]
+          - paragraph [ref=e257]: 评估你的心理健康状况，获取专业建议
+          - link "立即使用" [ref=e258] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e259]: 立即使用
+            - img [ref=e260]
+        - generic [ref=e264]:
+          - img [ref=e266]
+          - heading "健康作息" [level=3] [ref=e269]
+          - paragraph [ref=e270]: 优化你的作息时间，提高睡眠质量
+          - link "立即使用" [ref=e271] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e272]: 立即使用
+            - img [ref=e273]
+      - link "查看全部工具" [ref=e276] [cursor=pointer]:
+        - /url: /tools/health-assessment
+        - generic [ref=e277]: 查看全部工具
+        - img [ref=e278]
+    - generic [ref=e282]:
+      - heading "最新健康资讯" [level=2] [ref=e283]
+      - paragraph [ref=e284]: 了解最新的健康研究、趋势和专家观点
+    - generic [ref=e286]:
+      - generic [ref=e287]:
+        - heading "用户怎么说" [level=2] [ref=e288]
+        - paragraph [ref=e289]: 听听我们的用户分享他们使用 HealthPulse 后的真实感受和健康变化
+      - generic [ref=e290]:
+        - generic [ref=e291]:
+          - generic [ref=e292]:
+            - img [ref=e293]
+            - img [ref=e295]
+            - img [ref=e297]
+            - img [ref=e299]
+            - img [ref=e301]
+          - generic [ref=e303]:
+            - img [ref=e304]
+            - paragraph [ref=e307]: HealthPulse 的健康工具非常实用，特别是运动追踪功能，帮助我更好地指导学员进行训练。平台的内容也很专业，是我获取健康知识的重要来源。
+          - generic [ref=e308]:
+            - img "张明" [ref=e309]
+            - generic [ref=e310]:
+              - heading "张明" [level=4] [ref=e311]
+              - paragraph [ref=e312]: 健身教练
+        - generic [ref=e313]:
+          - generic [ref=e314]:
+            - img [ref=e315]
+            - img [ref=e317]
+            - img [ref=e319]
+            - img [ref=e321]
+            - img [ref=e323]
+          - generic [ref=e325]:
+            - img [ref=e326]
+            - paragraph [ref=e329]: 作为一名营养师，我经常向客户推荐 HealthPulse 的饮食计划生成器。它能够根据客户的具体需求生成个性化的饮食方案，非常方便实用。
+          - generic [ref=e330]:
+            - img "李娜" [ref=e331]
+            - generic [ref=e332]:
+              - heading "李娜" [level=4] [ref=e333]
+              - paragraph [ref=e334]: 营养师
+        - generic [ref=e335]:
+          - generic [ref=e336]:
+            - img [ref=e337]
+            - img [ref=e339]
+            - img [ref=e341]
+            - img [ref=e343]
+            - img [ref=e345]
+          - generic [ref=e347]:
+            - img [ref=e348]
+            - paragraph [ref=e351]: 工作压力大，经常熬夜，我的健康状况一度很差。通过 HealthPulse 的健康评估和作息调整建议，我的身体状况有了明显改善，精力也更充沛了。
+          - generic [ref=e352]:
+            - img "王强" [ref=e353]
+            - generic [ref=e354]:
+              - heading "王强" [level=4] [ref=e355]
+              - paragraph [ref=e356]: 软件工程师
+    - generic [ref=e358]:
+      - generic [ref=e359]:
+        - heading "订阅健康资讯" [level=2] [ref=e360]
+        - paragraph [ref=e361]: 定期获取最新的健康知识、实用建议和专家观点，开启你的健康旅程
+      - generic [ref=e363]:
+        - generic [ref=e364]:
+          - generic [ref=e365]:
+            - generic [ref=e366]: 姓名
+            - textbox "姓名" [ref=e367]:
+              - /placeholder: 请输入你的姓名
+          - generic [ref=e368]:
+            - generic [ref=e369]: 邮箱
+            - textbox "邮箱" [ref=e370]:
+              - /placeholder: 请输入你的邮箱
+        - generic [ref=e371]:
+          - generic [ref=e372]: 你感兴趣的健康领域
+          - generic [ref=e373]:
+            - generic [ref=e374] [cursor=pointer]:
+              - checkbox "营养健康" [ref=e375]
+              - generic [ref=e376]: 营养健康
+            - generic [ref=e377] [cursor=pointer]:
+              - checkbox "运动健身" [ref=e378]
+              - generic [ref=e379]: 运动健身
+            - generic [ref=e380] [cursor=pointer]:
+              - checkbox "心理健康" [ref=e381]
+              - generic [ref=e382]: 心理健康
+            - generic [ref=e383] [cursor=pointer]:
+              - checkbox "慢性病管理" [ref=e384]
+              - generic [ref=e385]: 慢性病管理
+            - generic [ref=e386] [cursor=pointer]:
+              - checkbox "生活方式" [ref=e387]
+              - generic [ref=e388]: 生活方式
+            - generic [ref=e389] [cursor=pointer]:
+              - checkbox "健康科普" [ref=e390]
+              - generic [ref=e391]: 健康科普
+        - button "立即订阅" [ref=e392] [cursor=pointer]:
+          - generic [ref=e393]: 立即订阅
+          - img [ref=e394]
+        - paragraph [ref=e397]: 我们尊重你的隐私，不会向第三方分享你的信息
+    - contentinfo [ref=e398]:
+      - generic [ref=e399]:
+        - generic [ref=e400]:
+          - generic [ref=e401]:
+            - generic [ref=e402]:
+              - img [ref=e403]
+              - generic [ref=e405]: HealthPulse
+            - paragraph [ref=e406]: 你的个人健康旅程伙伴，提供专业的健康内容和实用的健康工具
+            - generic [ref=e407]:
+              - link [ref=e408] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e409]
+              - link [ref=e411] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e412]
+              - link [ref=e414] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e415]
+              - link [ref=e417] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e418]
+          - generic [ref=e420]:
+            - heading "快速链接" [level=3] [ref=e421]
+            - list [ref=e422]:
+              - listitem [ref=e423]:
+                - link "首页" [ref=e424] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e425]:
+                - link "分类浏览" [ref=e426] [cursor=pointer]:
+                  - /url: /categories
+              - listitem [ref=e427]:
+                - link "搜索内容" [ref=e428] [cursor=pointer]:
+                  - /url: /search
+              - listitem [ref=e429]:
+                - link "辟谣专区" [ref=e430] [cursor=pointer]:
+                  - /url: /rumor-debunking
+          - generic [ref=e431]:
+            - heading "健康分类" [level=3] [ref=e432]
+            - list [ref=e433]:
+              - listitem [ref=e434]:
+                - link "营养健康" [ref=e435] [cursor=pointer]:
+                  - /url: /categories/1
+              - listitem [ref=e436]:
+                - link "运动健身" [ref=e437] [cursor=pointer]:
+                  - /url: /categories/2
+              - listitem [ref=e438]:
+                - link "心理健康" [ref=e439] [cursor=pointer]:
+                  - /url: /categories/3
+              - listitem [ref=e440]:
+                - link "慢性病管理" [ref=e441] [cursor=pointer]:
+                  - /url: /categories/4
+              - listitem [ref=e442]:
+                - link "生活方式" [ref=e443] [cursor=pointer]:
+                  - /url: /categories/5
+              - listitem [ref=e444]:
+                - link "健康科普" [ref=e445] [cursor=pointer]:
+                  - /url: /categories/6
+          - generic [ref=e446]:
+            - heading "联系我们" [level=3] [ref=e447]
+            - list [ref=e448]:
+              - listitem [ref=e449]: 邮箱：info@healthpulse.com
+              - listitem [ref=e450]: 电话：+86 123 4567 8910
+              - listitem [ref=e451]: 地址：北京市朝阳区健康大厦
+            - generic [ref=e452]:
+              - heading "订阅健康资讯" [level=4] [ref=e453]
+              - generic [ref=e454]:
+                - textbox "你的邮箱地址" [ref=e455]
+                - button "订阅" [ref=e456] [cursor=pointer]
+        - generic [ref=e458]:
+          - paragraph [ref=e459]: © 2024 HealthPulse. 保留所有权利
+          - generic [ref=e460]:
+            - link "隐私政策" [ref=e461] [cursor=pointer]:
+              - /url: /privacy
+            - link "服务条款" [ref=e462] [cursor=pointer]:
+              - /url: /terms
+            - link "Cookie政策" [ref=e463] [cursor=pointer]:
+              - /url: /cookies
+  - button "Open Next.js Dev Tools" [ref=e469] [cursor=pointer]:
+    - img [ref=e470]
+  - alert [ref=e473]
+```

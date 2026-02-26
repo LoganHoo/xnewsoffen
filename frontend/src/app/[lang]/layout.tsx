@@ -3,14 +3,16 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n';
 
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
-  params: { lang },
+  params,
 }: {
   children: React.ReactNode;
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }) {
-  if (!locales.includes(lang as any)) {
+  const { lang } = await params;
+  
+  if (!locales.includes(lang as 'zh' | 'en')) {
     notFound();
   }
 

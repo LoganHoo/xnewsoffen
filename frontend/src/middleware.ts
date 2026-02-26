@@ -1,22 +1,15 @@
-import { NextResponse } from 'next/server';
+import createMiddleware from 'next-intl/middleware';
 import type { NextRequest } from 'next/server';
-import { locales, defaultLocale, getLocaleFromPathname } from './i18n';
+import { locales, defaultLocale } from './i18n/index';
+
+const intlMiddleware = createMiddleware({
+  locales,
+  defaultLocale,
+  localePrefix: 'always'
+});
 
 export function middleware(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
-
-  const pathnameIsMissingLocale = locales.every(
-    (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
-  );
-
-  if (pathnameIsMissingLocale) {
-    const locale = getLocaleFromPathname(pathname);
-    return NextResponse.redirect(
-      new URL(`/${locale}${pathname}`, request.url)
-    );
-  }
-
-  return NextResponse.next();
+  return intlMiddleware(request);
 }
 
 export const config = {

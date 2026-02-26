@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { ArrowLeft, Eye, Calendar, Search } from 'lucide-react';
 import { articleApi } from '@/lib/api';
 
-export default async function ArticlesPage({ params: { lang } }: { params: { lang: string } }) {
+export default async function ArticlesPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
   let articles = [];
   
   try {

@@ -1,4 +1,18 @@
 {
+  "navigation": {
+    "home": "首页",
+    "contentCenter": "内容中心",
+    "categories": "分类浏览",
+    "search": "搜索内容",
+    "rumorDebunking": "辟谣专区",
+    "healthTools": "健康工具",
+    "healthAssessment": "健康评估",
+    "dietPlan": "饮食计划",
+    "exerciseTracking": "运动追踪",
+    "settings": "个人设置",
+    "logout": "退出登录",
+    "menu": "菜单"
+  },
   "nav": {
     "home": "首页",
     "articles": "文章",

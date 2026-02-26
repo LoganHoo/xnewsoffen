@@ -12,8 +12,23 @@ export interface Article {
 
 export interface Category {
   id: number;
-  name: string;
+  name_en: string;
+  name_zh: string;
   slug: string;
+}
+
+export interface SearchResult {
+  query: string;
+  count: number;
+  articles: Article[];
+}
+
+export interface RecommendationResult {
+  type: string;
+  count: number;
+  articles: Article[];
+  period?: string;
+  forArticleId?: number;
 }
 
 export interface ApiResponse<T> {

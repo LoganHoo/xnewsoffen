@@ -1,0 +1,294 @@
+{
+  "zh": {
+    "nav": {
+      "home": "首页",
+      "content": "内容中心",
+      "articles": "健康文章",
+      "categories": "分类浏览",
+      "experts": "专家专栏",
+      "tools": "健康工具",
+      "healthAssessment": "健康评估",
+      "dietPlanner": "饮食计划",
+      "fitnessTracker": "运动追踪",
+      "community": "社区互动",
+      "profile": "个人中心"
+    },
+    "hero": {
+      "tagline": "你的个人健康旅程伙伴",
+      "title": "掌控健康，开启美好生活",
+      "subtitle": "HealthPulse 提供专业的健康内容、实用的健康工具和活跃的健康社区，帮助你实现健康目标，拥有更美好的生活。",
+      "startAssessment": "开始健康评估",
+      "browseArticles": "浏览健康文章",
+      "scrollDown": "向下滚动"
+    },
+    "features": {
+      "title": "为什么选择 HealthPulse",
+      "subtitle": "我们提供全方位的健康管理解决方案，帮助你实现健康目标，拥有更美好的生活",
+      "professionalContent": {
+        "title": "专业健康内容",
+        "description": "由健康专家撰写的高质量文章和指南，涵盖营养、运动、心理健康等多个领域"
+      },
+      "practicalTools": {
+        "title": "实用健康工具",
+        "description": "健康评估、饮食计划、运动追踪等多种工具，帮助你监测和改善健康状况"
+      },
+      "personalizedDiet": {
+        "title": "个性化饮食计划",
+        "description": "根据你的健康目标和饮食偏好，生成定制化的饮食计划和食谱推荐"
+      },
+      "mentalHealth": {
+        "title": "心理健康支持",
+        "description": "提供心理健康评估、压力管理技巧和情绪调节方法，全方位关注你的健康"
+      },
+      "activeCommunity": {
+        "title": "活跃健康社区",
+        "description": "加入健康挑战、参与问答讨论、分享个人经验，与其他健康爱好者互动"
+      },
+      "expertGuidance": {
+        "title": "专家指导",
+        "description": "获取健康领域专家的专业建议和指导，解决你的健康疑问"
+      }
+    },
+    "tools": {
+      "title": "实用健康工具",
+      "subtitle": "利用我们的健康工具，监测健康数据，制定健康计划，实现健康目标",
+      "healthAssessment": {
+        "title": "健康评估",
+        "description": "评估你的健康状况，了解潜在健康风险"
+      },
+      "dietPlanner": {
+        "title": "饮食计划",
+        "description": "根据你的健康目标生成个性化饮食计划"
+      },
+      "fitnessTracker": {
+        "title": "运动追踪",
+        "description": "记录和分析你的运动数据，优化运动效果"
+      },
+      "bmiCalculator": {
+        "title": "BMI计算器",
+        "description": "计算你的身体质量指数，了解体重状况"
+      },
+      "mentalHealthAssessment": {
+        "title": "心理健康评估",
+        "description": "评估你的心理健康状况，获取专业建议"
+      },
+      "sleepTracker": {
+        "title": "健康作息",
+        "description": "优化你的作息时间，提高睡眠质量"
+      },
+      "useNow": "立即使用",
+      "viewAll": "查看全部工具"
+    },
+    "articles": {
+      "popular": "热门健康文章",
+      "popularSubtitle": "浏览我们精心挑选的健康文章，获取专业的健康知识和实用建议",
+      "latest": "最新健康资讯",
+      "latestSubtitle": "了解最新的健康研究、趋势和专家观点",
+      "viewMore": "查看更多文章",
+      "readFull": "阅读全文",
+      "views": "阅读",
+      "published": "发布"
+    },
+    "testimonials": {
+      "title": "用户怎么说",
+      "subtitle": "听听我们的用户分享他们使用 HealthPulse 后的真实感受和健康变化"
+    },
+    "newsletter": {
+      "title": "订阅健康资讯",
+      "subtitle": "定期获取最新的健康知识、实用建议和专家观点，开启你的健康旅程",
+      "name": "姓名",
+      "email": "邮箱",
+      "namePlaceholder": "请输入你的姓名",
+      "emailPlaceholder": "请输入你的邮箱",
+      "interests": "你感兴趣的健康领域",
+      "subscribe": "立即订阅",
+      "privacy": "我们尊重你的隐私，不会向第三方分享你的信息"
+    },
+    "footer": {
+      "tagline": "你的个人健康旅程伙伴，提供专业的健康内容和实用的健康工具",
+      "quickLinks": "快速链接",
+      "categories": "健康分类",
+      "contact": "联系我们",
+      "email": "邮箱",
+      "phone": "电话",
+      "address": "地址",
+      "subscribeTitle": "订阅健康资讯",
+      "subscribePlaceholder": "你的邮箱地址",
+      "subscribeButton": "订阅",
+      "copyright": "© 2024 HealthPulse. 保留所有权利",
+      "privacy": "隐私政策",
+      "terms": "服务条款",
+      "cookies": "Cookie政策"
+    },
+    "rumor": {
+      "title": "辟谣专区",
+      "subtitle": "科学辟谣，守护健康",
+      "searchPlaceholder": "搜索谣言...",
+      "searchButton": "搜索",
+      "noResults": "没有找到相关谣言",
+      "rumor": "谣言",
+      "truth": "真相",
+      "source": "来源",
+      "date": "日期",
+      "share": "分享",
+      "copy": "复制",
+      "copied": "已复制",
+      "verified": "已验证",
+      "unverified": "未验证",
+      "categories": {
+        "all": "全部",
+        "nutrition": "营养健康",
+        "fitness": "运动健身",
+        "medical": "医疗健康",
+        "lifestyle": "生活方式",
+        "mental": "心理健康"
+      }
+    }
+  },
+  "en": {
+    "nav": {
+      "home": "Home",
+      "content": "Content",
+      "articles": "Health Articles",
+      "categories": "Categories",
+      "experts": "Expert Column",
+      "tools": "Health Tools",
+      "healthAssessment": "Health Assessment",
+      "dietPlanner": "Diet Planner",
+      "fitnessTracker": "Fitness Tracker",
+      "community": "Community",
+      "profile": "Profile"
+    },
+    "hero": {
+      "tagline": "Your Personal Health Journey Partner",
+      "title": "Take Control of Your Health, Start a Better Life",
+      "subtitle": "HealthPulse provides professional health content, practical health tools, and an active health community to help you achieve your health goals and live a better life.",
+      "startAssessment": "Start Health Assessment",
+      "browseArticles": "Browse Health Articles",
+      "scrollDown": "Scroll Down"
+    },
+    "features": {
+      "title": "Why Choose HealthPulse",
+      "subtitle": "We provide comprehensive health management solutions to help you achieve your health goals and live a better life",
+      "professionalContent": {
+        "title": "Professional Health Content",
+        "description": "High-quality articles and guides written by health experts, covering nutrition, fitness, mental health, and more"
+      },
+      "practicalTools": {
+        "title": "Practical Health Tools",
+        "description": "Health assessment, diet planning, fitness tracking, and more tools to help you monitor and improve your health"
+      },
+      "personalizedDiet": {
+        "title": "Personalized Diet Plans",
+        "description": "Generate customized diet plans and recipe recommendations based on your health goals and dietary preferences"
+      },
+      "mentalHealth": {
+        "title": "Mental Health Support",
+        "description": "Provide mental health assessment, stress management techniques, and emotional regulation methods to comprehensively care for your health"
+      },
+      "activeCommunity": {
+        "title": "Active Health Community",
+        "description": "Join health challenges, participate in Q&A discussions, share personal experiences, and interact with other health enthusiasts"
+      },
+      "expertGuidance": {
+        "title": "Expert Guidance",
+        "description": "Get professional advice and guidance from health experts to solve your health questions"
+      }
+    },
+    "tools": {
+      "title": "Practical Health Tools",
+      "subtitle": "Use our health tools to monitor health data, create health plans, and achieve health goals",
+      "healthAssessment": {
+        "title": "Health Assessment",
+        "description": "Assess your health status and understand potential health risks"
+      },
+      "dietPlanner": {
+        "title": "Diet Planner",
+        "description": "Generate personalized diet plans based on your health goals"
+      },
+      "fitnessTracker": {
+        "title": "Fitness Tracker",
+        "description": "Record and analyze your fitness data to optimize workout results"
+      },
+      "bmiCalculator": {
+        "title": "BMI Calculator",
+        "description": "Calculate your Body Mass Index and understand your weight status"
+      },
+      "mentalHealthAssessment": {
+        "title": "Mental Health Assessment",
+        "description": "Assess your mental health status and get professional advice"
+      },
+      "sleepTracker": {
+        "title": "Healthy Sleep",
+        "description": "Optimize your sleep schedule and improve sleep quality"
+      },
+      "useNow": "Use Now",
+      "viewAll": "View All Tools"
+    },
+    "articles": {
+      "popular": "Popular Health Articles",
+      "popularSubtitle": "Browse our carefully curated health articles to get professional health knowledge and practical advice",
+      "latest": "Latest Health News",
+      "latestSubtitle": "Learn about the latest health research, trends, and expert opinions",
+      "viewMore": "View More Articles",
+      "readFull": "Read Full Article",
+      "views": "Views",
+      "published": "Published"
+    },
+    "testimonials": {
+      "title": "What Users Say",
+      "subtitle": "Listen to our users share their real experiences and health changes after using HealthPulse"
+    },
+    "newsletter": {
+      "title": "Subscribe to Health News",
+      "subtitle": "Get the latest health knowledge, practical advice, and expert opinions regularly to start your health journey",
+      "name": "Name",
+      "email": "Email",
+      "namePlaceholder": "Enter your name",
+      "emailPlaceholder": "Enter your email",
+      "interests": "Health areas you're interested in",
+      "subscribe": "Subscribe Now",
+      "privacy": "We respect your privacy and will not share your information with third parties"
+    },
+    "footer": {
+      "tagline": "Your personal health journey partner, providing professional health content and practical health tools",
+      "quickLinks": "Quick Links",
+      "categories": "Health Categories",
+      "contact": "Contact Us",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "subscribeTitle": "Subscribe to Health News",
+      "subscribePlaceholder": "Your email address",
+      "subscribeButton": "Subscribe",
+      "copyright": "© 2024 HealthPulse. All rights reserved",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookie Policy"
+    },
+    "rumor": {
+      "title": "Rumor Debunking Zone",
+      "subtitle": "Scientifically debunk rumors, protect health",
+      "searchPlaceholder": "Search rumors...",
+      "searchButton": "Search",
+      "noResults": "No rumors found",
+      "rumor": "Rumor",
+      "truth": "Truth",
+      "source": "Source",
+      "date": "Date",
+      "share": "Share",
+      "copy": "Copy",
+      "copied": "Copied",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "categories": {
+        "all": "All",
+        "nutrition": "Nutrition",
+        "fitness": "Fitness",
+        "medical": "Medical",
+        "lifestyle": "Lifestyle",
+        "mental": "Mental Health"
+      }
+    }
+  }
+}

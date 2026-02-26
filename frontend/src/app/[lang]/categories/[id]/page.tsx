@@ -3,11 +3,11 @@ import { ArrowLeft as ArrowLeftIcon, Eye as EyeIcon, User as UserIcon } from 'lu
 import { categoryApi } from '@/lib/api';
 
 export default async function CategoryDetailPage({ params }: { params: Promise<{ lang: string; id: string }> }) {
+  const { lang, id } = await params;
   let category = null;
   let articles = [];
   
   try {
-    const { id } = await params;
     const categories = await categoryApi.getCategories();
     category = Array.isArray(categories) ? categories.find((cat: { id: number | string }) => cat.id.toString() === id.toString()) || null : null;
     
@@ -15,7 +15,6 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
       articles = await categoryApi.getArticlesByCategory(parseInt(id));
     }
   } catch (error) {
-    const { id } = await params;
     console.error(`Failed to fetch category ${id}:`, error);
     category = {
       id: id,
@@ -24,8 +23,6 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
     };
     articles = [];
   }
-
-  const { lang } = await params;
   
   if (!category) {
     return (

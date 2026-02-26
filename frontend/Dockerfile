@@ -1,30 +1,20 @@
-FROM node:20-alpine AS deps
+# 使用 Node.js 18 作为基础镜像
+FROM node:18-alpine
+
+# 设置工作目录
 WORKDIR /app
-COPY package.json package-lock.json* ./
+
+# 复制 package.json 和 package-lock.json
+COPY package*.json ./
+
+# 安装依赖
 RUN npm ci
 
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+# 复制项目文件
 COPY . .
-RUN npm run build
 
-FROM node:20-alpine AS runner
-WORKDIR /app
-
-ENV NODE_ENV production
-
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-
+# 暴露端口
 EXPOSE 3000
 
-ENV PORT 3000
-
-CMD ["node", "server.js"]
+# 启动开发服务器
+CMD ["npm", "run", "dev"]

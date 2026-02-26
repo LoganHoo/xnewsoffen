@@ -9,9 +9,10 @@ import FeatureSection from '@/components/FeatureSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import NewsletterSection from '@/components/NewsletterSection';
 import Navigation from '@/components/Navigation';
-import { useTranslations } from 'next-intl';
+import AdBanner from '@/components/AdBanner';
 
-export default async function Home({ params: { lang } }: { params: { lang: string } }) {
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
   let articles = [];
   
   try {
@@ -82,6 +83,12 @@ export default async function Home({ params: { lang } }: { params: { lang: strin
 
       <HeroSection />
 
+      <div className="py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AdBanner slot="1234567890" className="mx-auto" format="horizontal" />
+        </div>
+      </div>
+
       <FeatureSection />
 
       <section className="py-20 bg-gradient-to-b from-white to-green-50">
@@ -122,6 +129,12 @@ export default async function Home({ params: { lang } }: { params: { lang: strin
         </div>
       </section>
 
+      <div className="py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AdBanner slot="1234567891" className="mx-auto" format="horizontal" />
+        </div>
+      </div>
+
       <ToolSection />
 
       <section className="py-20 bg-white">
@@ -153,6 +166,12 @@ export default async function Home({ params: { lang } }: { params: { lang: strin
       </section>
 
       <TestimonialSection />
+
+      <div className="py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AdBanner slot="1234567892" className="mx-auto" format="horizontal" />
+        </div>
+      </div>
 
       <NewsletterSection />
 

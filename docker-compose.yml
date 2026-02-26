@@ -10,9 +10,14 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
     ports:
-      - "3306:3306"
+      - "3307:3306"
     networks:
       - health-news-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7.0-alpine
@@ -20,9 +25,185 @@ services:
     volumes:
       - redis-data:/data
     ports:
-      - "6379:6379"
+      - "6380:6379"
     networks:
       - health-news-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  content-service:
+    build:
+      context: ./services/content-service
+      dockerfile: Dockerfile
+    container_name: health-news-content-service
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
+      REDIS_URL: redis://redis:6379/0
+      FLASK_DEBUG: 1
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./services/content-service:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - health-news-network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  user-service:
+    build:
+      context: ./services/user-service
+      dockerfile: Dockerfile
+    container_name: health-news-user-service
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
+      REDIS_URL: redis://redis:6379/0
+      FLASK_DEBUG: 1
+    ports:
+      - "5006:5002"
+    volumes:
+      - ./services/user-service:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - health-news-network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  search-service:
+    build:
+      context: ./services/search-service
+      dockerfile: Dockerfile
+    container_name: health-news-search-service
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
+      REDIS_URL: redis://redis:6379/0
+      FLASK_DEBUG: 1
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./services/search-service:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - health-news-network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5003/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  recommendation-service:
+    build:
+      context: ./services/recommendation-service
+      dockerfile: Dockerfile
+    container_name: health-news-recommendation-service
+    environment:
+      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
+      REDIS_URL: redis://redis:6379/0
+      FLASK_DEBUG: 1
+    ports:
+      - "5004:5004"
+    volumes:
+      - ./services/recommendation-service:/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - health-news-network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5004/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: health-news-api-gateway
+    environment:
+      CONTENT_SERVICE_URL: http://content-service:5001
+      USER_SERVICE_URL: http://user-service:5002
+      SEARCH_SERVICE_URL: http://search-service:5003
+      RECOMMENDATION_SERVICE_URL: http://recommendation-service:5004
+      API_GATEWAY_PORT: 5005
+      FLASK_DEBUG: 1
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./services/api-gateway:/app
+    depends_on:
+      - content-service
+      - user-service
+      - search-service
+      - recommendation-service
+    networks:
+      - health-news-network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: health-news-frontend
+    environment:
+      WATCHPACK_POLLING: "true"
+      NEXT_PUBLIC_API_URL: "http://localhost:5005"
+      NEXT_PUBLIC_DOCKER_ENV: "true"
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - content-service
+      - search-service
+      - recommendation-service
+    networks:
+      - health-news-network
+    restart: on-failure:5
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
 
 volumes:
   mysql-data:

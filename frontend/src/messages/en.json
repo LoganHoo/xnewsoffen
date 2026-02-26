@@ -1,4 +1,18 @@
 {
+  "navigation": {
+    "home": "Home",
+    "contentCenter": "Content Center",
+    "categories": "Categories",
+    "search": "Search",
+    "rumorDebunking": "Rumor Debunking",
+    "healthTools": "Health Tools",
+    "healthAssessment": "Health Assessment",
+    "dietPlan": "Diet Plan",
+    "exerciseTracking": "Exercise Tracking",
+    "settings": "Settings",
+    "logout": "Logout",
+    "menu": "Menu"
+  },
   "nav": {
     "home": "Home",
     "articles": "Articles",

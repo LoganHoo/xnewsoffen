@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-02-26T09:32:48.515Z",
+  "loadTime": 1840,
+  "performanceMetrics": {
+    "domInteractive": 660.8999999910593,
+    "domContentLoaded": 661,
+    "loadComplete": 1340.5,
+    "firstPaint": 556,
+    "firstContentfulPaint": 980
+  },
+  "issues": [],
+  "thresholds": {
+    "firstContentfulPaint": 1500,
+    "largestContentfulPaint": 2500,
+    "timeToInteractive": 3000,
+    "totalBlockingTime": 300
+  }
+}

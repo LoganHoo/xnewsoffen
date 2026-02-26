@@ -1,4 +1,9 @@
 import pytest
+import os
+
+os.environ['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
+os.environ['TESTING'] = 'True'
+
 from app import app, db
 from models import Article, Category
 from datetime import datetime

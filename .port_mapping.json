@@ -1,0 +1,11 @@
+{
+  "mysql": 3307,
+  "redis": 6380,
+  "content_service": 5001,
+  "user_service": 5006,
+  "search_service": 5003,
+  "recommendation_service": 5004,
+  "api_gateway": 5005,
+  "frontend": 3001,
+  "admin_panel": 3001
+}

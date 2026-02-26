@@ -6,8 +6,10 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { searchServiceApi } from '@/lib/api';
 import { Article } from '@/types';
+import { useLocale } from 'next-intl';
 
-export default function SearchPage({ params: { lang } }: { params: { lang: string } }) {
+export default function SearchPage() {
+  const locale = useLocale();
   const searchParams = useSearchParams();
   const router = useRouter();
   const query = searchParams.get('q') || '';
@@ -22,7 +24,7 @@ export default function SearchPage({ params: { lang } }: { params: { lang: strin
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      router.push(`/${lang}/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      router.push(`/${locale}/search?q=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
 
@@ -82,7 +84,7 @@ export default function SearchPage({ params: { lang } }: { params: { lang: strin
             {articles.map((article) => (
               <Link
                 key={article.id}
-                href={`/${lang}/articles/${article.id}`}
+                href={`/${locale}/articles/${article.id}`}
                 className="block bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-6"
               >
                 <h2 className="text-xl font-semibold text-gray-900 mb-2 hover:text-blue-600">

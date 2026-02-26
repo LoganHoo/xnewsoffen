@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ArrowLeft as ArrowLeftIcon, Tag as TagIcon } from 'lucide-react';
 import { categoryApi } from '@/lib/api';
 
-export default async function CategoriesPage({ params: { lang } }: { params: { lang: string } }) {
+export default async function CategoriesPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
   let categories = [];
   
   try {
