@@ -1,13 +1,13 @@
 {
   "zh": {
     "home": {
-      "title": "健康资讯头条",
+      "title": "健康脉搏",
       "subtitle": "找到 {count} 篇文章",
       "categories": "分类浏览",
       "search": "搜索",
       "noArticles": "暂无文章",
       "skipLink": "跳转到主要内容",
-      "footer": "© 2026 健康资讯头条. All rights reserved."
+      "footer": "© 2026 健康脉搏. All rights reserved."
     },
     "article": {
       "notFound": "文章未找到",

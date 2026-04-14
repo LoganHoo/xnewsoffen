@@ -1,0 +1,48 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "返回首页" [ref=e4] [cursor=pointer]:
+        - /url: /zh
+        - img [ref=e5]
+        - generic [ref=e7]: 返回首页
+      - generic [ref=e8]: /
+      - link "营养健康" [ref=e9] [cursor=pointer]:
+        - /url: /zh/categories/1
+      - generic [ref=e10]: /
+      - generic [ref=e11]: 示例文章标题
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - heading "示例文章标题" [level=1] [ref=e14]
+        - generic [ref=e15]:
+          - generic [ref=e16]:
+            - img [ref=e17]
+            - generic [ref=e20]: 健康专家
+          - generic [ref=e21]:
+            - img [ref=e22]
+            - generic [ref=e24]: 2024-01-01
+          - generic [ref=e25]:
+            - img [ref=e26]
+            - generic [ref=e29]: 1234 阅读
+      - generic:
+        - img "示例文章标题"
+      - generic [ref=e31]:
+        - heading "文章内容" [level=2] [ref=e32]
+        - paragraph [ref=e33]: 这是一篇示例文章，用于展示页面布局。
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - button "点赞 128" [ref=e37] [cursor=pointer]:
+            - generic [ref=e38]: 点赞
+            - generic [ref=e39]: "128"
+          - button "收藏 45" [ref=e40] [cursor=pointer]:
+            - generic [ref=e41]: 收藏
+            - generic [ref=e42]: "45"
+        - generic [ref=e43]:
+          - button "分享" [ref=e44] [cursor=pointer]:
+            - generic [ref=e45]: 分享
+          - button "举报" [ref=e46] [cursor=pointer]:
+            - generic [ref=e47]: 举报
+  - alert [ref=e48]
+```

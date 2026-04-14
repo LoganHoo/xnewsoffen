@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  ai-service:
+    build: .
+    container_name: health-ai-service
+    ports:
+      - "5002:5002"
+    environment:
+      - AI_SERVICE_PORT=5002
+      - DEBUG=${DEBUG:-False}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENVIRONMENT=${PINECONE_ENVIRONMENT:-gcp-starter}
+      - PINECONE_INDEX=${PINECONE_INDEX:-health-articles}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./logs:/var/log/ai-service
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - health-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: health-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - health-network
+
+volumes:
+  redis-data:
+
+networks:
+  health-network:
+    driver: bridge

@@ -27,4 +27,4 @@ class Config:
             'max_overflow': 20,
         }
     REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
-    PORT = int(os.getenv('CONTENT_SERVICE_PORT', 5001))
+    PORT = int(os.getenv('CONTENT_SERVICE_PORT', os.getenv('PORT', 7000)))

@@ -23,12 +23,11 @@ api = Api(
     doc='/api/docs'
 )
 
-ns = api.namespace('api/v1', description='用户操作')
+@app.route('/health')
+def health():
+    return {'service': 'user-service', 'status': 'healthy', 'version': '1.0.0'}
 
-@ns.route('/health')
-class HealthCheck(Resource):
-    def get(self):
-        return {'success': True, 'message': 'User Service is healthy'}
+ns = api.namespace('api/v1', description='用户操作')
 
 user_model = api.model('User', {
     'id': fields.Integer(description='用户ID'),
@@ -55,11 +54,6 @@ login_model = api.model('Login', {
     'username': fields.String(required=True, description='用户名'),
     'password': fields.String(required=True, description='密码')
 })
-
-@ns.route('/health')
-class HealthCheck(Resource):
-    def get(self):
-        return {'success': True, 'message': 'User Service is healthy'}
 
 @ns.route('/users')
 class UserList(Resource):

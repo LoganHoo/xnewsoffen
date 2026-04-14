@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Search, Share2, Copy, CheckCircle, AlertCircle, Filter } from 'lucide-react';
 import lang from '../lang.json';
+import AdBanner from '@/components/AdBanner';
 
 interface Rumor {
   id: number;
@@ -138,6 +139,13 @@ const RumorDebunking: React.FC = () => {
         </div>
       </div>
 
+      {/* Top Ad Banner */}
+      <div className="py-4 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AdBanner position="rumor_top" />
+        </div>
+      </div>
+
       {/* Search and Filter */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-xl shadow-md p-6 mb-8">
@@ -184,72 +192,84 @@ const RumorDebunking: React.FC = () => {
               <p className="text-gray-500 text-lg">{t.rumor.noResults}</p>
             </div>
           ) : (
-            filteredRumors.map((rumor) => (
-              <div
-                key={rumor.id}
-                className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow"
-              >
-                <div className="p-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center space-x-2">
-                      {rumor.verified ? (
-                        <CheckCircle className="h-5 w-5 text-green-600" />
-                      ) : (
-                        <AlertCircle className="h-5 w-5 text-amber-600" />
-                      )}
-                      <span className="text-sm font-medium text-gray-600">
-                        {rumor.verified ? t.rumor.verified : t.rumor.unverified}
-                      </span>
-                    </div>
-                    <div className="flex space-x-2">
-                      <button
-                        onClick={() => handleShare(rumor)}
-                        className="p-2 text-gray-500 hover:text-green-600 transition-colors"
-                        title={t.rumor.share}
-                      >
-                        <Share2 className="h-5 w-5" />
-                      </button>
-                      <button
-                        onClick={() => handleCopy(rumor.truth, rumor.id)}
-                        className="p-2 text-gray-500 hover:text-green-600 transition-colors"
-                        title={t.rumor.copy}
-                      >
-                        {copiedId === rumor.id ? (
+            filteredRumors.map((rumor, index) => (
+              <React.Fragment key={rumor.id}>
+                <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-center space-x-2">
+                        {rumor.verified ? (
                           <CheckCircle className="h-5 w-5 text-green-600" />
                         ) : (
-                          <Copy className="h-5 w-5" />
+                          <AlertCircle className="h-5 w-5 text-amber-600" />
                         )}
-                      </button>
+                        <span className="text-sm font-medium text-gray-600">
+                          {rumor.verified ? t.rumor.verified : t.rumor.unverified}
+                        </span>
+                      </div>
+                      <div className="flex space-x-2">
+                        <button
+                          onClick={() => handleShare(rumor)}
+                          className="p-2 text-gray-500 hover:text-green-600 transition-colors"
+                          title={t.rumor.share}
+                        >
+                          <Share2 className="h-5 w-5" />
+                        </button>
+                        <button
+                          onClick={() => handleCopy(rumor.truth, rumor.id)}
+                          className="p-2 text-gray-500 hover:text-green-600 transition-colors"
+                          title={t.rumor.copy}
+                        >
+                          {copiedId === rumor.id ? (
+                            <CheckCircle className="h-5 w-5 text-green-600" />
+                          ) : (
+                            <Copy className="h-5 w-5" />
+                          )}
+                        </button>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="mb-4">
-                    <span className="inline-block px-3 py-1 bg-red-100 text-red-700 text-sm font-medium rounded-full mb-2">
-                      {t.rumor.rumor}
-                    </span>
-                    <p className="text-lg font-medium text-gray-900">{rumor.rumor}</p>
-                  </div>
-
-                  <div className="mb-4">
-                    <span className="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full mb-2">
-                      {t.rumor.truth}
-                    </span>
-                    <p className="text-gray-700">{rumor.truth}</p>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm text-gray-500 pt-4 border-t">
-                    <div className="flex items-center space-x-4">
-                      <span>{t.rumor.source}：{rumor.source}</span>
-                      <span>{t.rumor.date}：{rumor.date}</span>
+                    <div className="mb-4">
+                      <span className="inline-block px-3 py-1 bg-red-100 text-red-700 text-sm font-medium rounded-full mb-2">
+                        {t.rumor.rumor}
+                      </span>
+                      <p className="text-lg font-medium text-gray-900">{rumor.rumor}</p>
                     </div>
-                    <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full">
-                      {t.rumor.categories[rumor.category as keyof typeof t.rumor.categories]}
-                    </span>
+
+                    <div className="mb-4">
+                      <span className="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full mb-2">
+                        {t.rumor.truth}
+                      </span>
+                      <p className="text-gray-700">{rumor.truth}</p>
+                    </div>
+
+                    <div className="flex items-center justify-between text-sm text-gray-500 pt-4 border-t">
+                      <div className="flex items-center space-x-4">
+                        <span>{t.rumor.source}：{rumor.source}</span>
+                        <span>{t.rumor.date}：{rumor.date}</span>
+                      </div>
+                      <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full">
+                        {t.rumor.categories[rumor.category as keyof typeof t.rumor.categories]}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
+                {/* Middle Ad Banner after 2nd rumor */}
+                {index === 1 && (
+                  <div className="py-4 bg-white rounded-xl">
+                    <AdBanner position="rumor_middle" />
+                  </div>
+                )}
+              </React.Fragment>
             ))
           )}
+        </div>
+      </div>
+
+      {/* Bottom Ad Banner */}
+      <div className="py-8 bg-white border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AdBanner position="rumor_bottom" />
         </div>
       </div>
     </div>

@@ -3,12 +3,15 @@ from flask_cors import CORS
 from flask_restx import Api, Resource, fields
 from config import Config
 from models import db, Article, Category, ArticleSource, CollectionTask, AdPosition, Advertisement
-from datetime import datetime
+from datetime import datetime, timedelta
 import requests
 import feedparser
 from bs4 import BeautifulSoup
 import json
 import logging
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
+from scheduler import daily_rewrite_task, update_trending_keywords
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -44,8 +47,7 @@ article_model = api.model('Article', {
 })
 
 category_model = api.model('Category', {
-    'name_en': fields.String(required=True, description='英文名称'),
-    'name_zh': fields.String(required=True, description='中文名称'),
+    'name': fields.String(required=True, description='名称'),
     'slug': fields.String(required=True, description='URL别名'),
 })
 
@@ -64,15 +66,16 @@ class ArticleList(Resource):
                 'articles': [
                     {
                         'id': a.id,
-                        'title': a.title_zh,
+                        'title': a.title_zh or a.title_en or a.title,
                         'title_en': a.title_en,
                         'title_zh': a.title_zh,
-                        'summary': a.summary_zh,
+                        'summary': a.summary_zh or a.summary_en or a.summary,
                         'summary_en': a.summary_en,
                         'summary_zh': a.summary_zh,
                         'coverImage': a.cover_image,
                         'author': a.author,
                         'category_id': a.category_id,
+                        'categoryName': a.category.name_zh if a.category and a.category.name_zh else (a.category.name if a.category else None),
                         'publishDate': a.publish_date.isoformat() if a.publish_date else None,
                         'viewCount': a.view_count,
                         'likeCount': a.like_count,
@@ -82,10 +85,17 @@ class ArticleList(Resource):
             }
         }
 
-@ns.route('/articles/<int:id>')
+@ns.route('/articles/<string:id>')
 class ArticleDetail(Resource):
     def get(self, id):
         article = Article.query.get_or_404(id)
+        # 获取分类信息
+        category_name = None
+        if article.category_id:
+            category = Category.query.get(article.category_id)
+            if category:
+                category_name = category.name
+        
         return {
             'success': True,
             'data': {
@@ -102,10 +112,13 @@ class ArticleDetail(Resource):
                 'coverImage': article.cover_image,
                 'author': article.author,
                 'category_id': article.category_id,
+                'categoryName': category_name,
                 'publishDate': article.publish_date.isoformat() if article.publish_date else None,
                 'viewCount': article.view_count,
                 'likeCount': article.like_count,
                 'shareCount': article.share_count,
+                'keywords': article.keywords,
+                'description': article.description,
             }
         }
 
@@ -119,9 +132,7 @@ class CategoryList(Resource):
                 'categories': [
                     {
                         'id': c.id,
-                        'name_en': c.name_en,
-                        'name_zh': c.name_zh,
-                        'name': c.name_zh,
+                        'name': c.name,
                         'slug': c.slug
                     } for c in categories
                 ]
@@ -132,14 +143,22 @@ class CategoryList(Resource):
 class CategoryArticles(Resource):
     def get(self, category_id):
         limit = min(int(request.args.get('limit', 20)), 50)
+        page = int(request.args.get('page', 1))
+        offset = (page - 1) * limit
+        
+        total = Article.query.filter_by(category_id=category_id).count()
         articles = Article.query.filter_by(category_id=category_id).order_by(
             Article.publish_date.desc()
-        ).limit(limit).all()
+        ).offset(offset).limit(limit).all()
         
         return {
             'success': True,
             'data': {
                 'categoryId': category_id,
+                'total': total,
+                'page': page,
+                'limit': limit,
+                'hasMore': offset + limit < total,
                 'articles': [
                     {
                         'id': a.id,
@@ -147,6 +166,8 @@ class CategoryArticles(Resource):
                         'summary': a.summary_zh,
                         'coverImage': a.cover_image,
                         'author': a.author,
+                        'category_id': a.category_id,
+                        'categoryName': a.category.name if a.category else None,
                         'publishDate': a.publish_date.isoformat() if a.publish_date else None,
                         'viewCount': a.view_count
                     } for a in articles
@@ -241,8 +262,7 @@ class AdminCategoryList(Resource):
     def post(self):
         data = request.json
         category = Category(
-            name_en=data.get('name_en'),
-            name_zh=data.get('name_zh'),
+            name=data.get('name'),
             slug=data.get('slug')
         )
         db.session.add(category)
@@ -257,8 +277,7 @@ class AdminCategoryDetail(Resource):
             'success': True,
             'data': {
                 'id': category.id,
-                'name_en': category.name_en,
-                'name_zh': category.name_zh,
+                'name': category.name,
                 'slug': category.slug
             }
         }
@@ -267,8 +286,7 @@ class AdminCategoryDetail(Resource):
     def put(self, id):
         category = Category.query.get_or_404(id)
         data = request.json
-        category.name_en = data.get('name_en', category.name_en)
-        category.name_zh = data.get('name_zh', category.name_zh)
+        category.name = data.get('name', category.name)
         category.slug = data.get('slug', category.slug)
         db.session.commit()
         return {'success': True}
@@ -386,6 +404,57 @@ class AdminArticleSourceDetail(Resource):
         db.session.commit()
         return {'success': True}
 
+def collect_from_source(source):
+    if not source.is_active:
+        logger.info(f'Source {source.id} is not active, skipping collection')
+        return 0
+    
+    task = CollectionTask(
+        source_id=source.id,
+        status='running',
+        started_at=datetime.utcnow()
+    )
+    db.session.add(task)
+    db.session.commit()
+    
+    try:
+        articles_collected = 0
+        
+        if source.source_type == 'rss':
+            articles_collected = _collect_from_rss(source)
+        elif source.source_type == 'api':
+            articles_collected = _collect_from_api(source)
+        elif source.source_type == 'web':
+            articles_collected = _collect_from_web(source)
+        
+        task.status = 'completed'
+        task.articles_collected = articles_collected
+        task.completed_at = datetime.utcnow()
+        source.last_collection = datetime.utcnow()
+        db.session.commit()
+        
+        logger.info(f'Successfully collected {articles_collected} articles from source {source.id}')
+        return articles_collected
+    except Exception as e:
+        task.status = 'failed'
+        task.error_message = str(e)
+        task.completed_at = datetime.utcnow()
+        db.session.commit()
+        logger.error(f'Collection failed for source {source.id}: {str(e)}')
+        return 0
+
+def collect_all_sources():
+    with app.app_context():
+        logger.info('Starting scheduled collection of all active sources')
+        sources = ArticleSource.query.filter_by(is_active=True).all()
+        total_collected = 0
+        
+        for source in sources:
+            total_collected += collect_from_source(source)
+        
+        logger.info(f'Scheduled collection completed. Total articles collected: {total_collected}')
+        return total_collected
+
 @admin_ns.route('/article-sources/<int:id>/collect')
 class AdminArticleSourceCollect(Resource):
     def post(self, id):
@@ -394,168 +463,233 @@ class AdminArticleSourceCollect(Resource):
         if not source.is_active:
             return {'success': False, 'message': 'Source is not active'}, 400
         
-        task = CollectionTask(
-            source_id=id,
-            status='running',
-            started_at=datetime.utcnow()
-        )
-        db.session.add(task)
-        db.session.commit()
+        articles_collected = collect_from_source(source)
         
-        try:
-            articles_collected = 0
-            
-            if source.source_type == 'rss':
-                articles_collected = self._collect_from_rss(source)
-            elif source.source_type == 'api':
-                articles_collected = self._collect_from_api(source)
-            elif source.source_type == 'web':
-                articles_collected = self._collect_from_web(source)
-            
-            task.status = 'completed'
-            task.articles_collected = articles_collected
-            task.completed_at = datetime.utcnow()
-            source.last_collection = datetime.utcnow()
-            db.session.commit()
-            
+        if articles_collected >= 0:
             return {
                 'success': True,
                 'message': f'Successfully collected {articles_collected} articles',
                 'data': {
-                    'articles_collected': articles_collected,
-                    'task_id': task.id
+                    'articles_collected': articles_collected
                 }
             }
-        except Exception as e:
-            task.status = 'failed'
-            task.error_message = str(e)
-            task.completed_at = datetime.utcnow()
-            db.session.commit()
-            logger.error(f'Collection failed for source {id}: {str(e)}')
-            return {'success': False, 'message': str(e)}, 500
+        else:
+            return {'success': False, 'message': 'Collection failed'}, 500
     
-    def _collect_from_rss(self, source):
-        feed = feedparser.parse(source.url)
-        articles_collected = 0
-        
-        for entry in feed.entries[:20]:
-            existing_article = Article.query.filter_by(source_url=entry.link).first()
-            if existing_article:
+def _collect_from_rss(source):
+    from translation_service import translate_article
+
+    feed = feedparser.parse(source.url)
+    articles_collected = 0
+
+    for entry in feed.entries[:20]:
+        existing_article = Article.query.filter_by(source_url=entry.link).first()
+        if existing_article:
+            continue
+
+        title = entry.get('title', '')
+        existing_by_title = Article.query.filter(
+            (Article.title_en == title) | (Article.title_zh == title)
+        ).first()
+        if existing_by_title:
+            logger.info(f'Article with title already exists, skipping: {title[:30]}...')
+            continue
+
+        try:
+            content = entry.get('content', [{}])[0].get('value') if entry.get('content') else entry.get('description', '')
+            summary = entry.get('summary', '')[:500]
+
+            article = Article(
+                title_en=title,
+                title_zh=title,
+                content_en=content,
+                content_zh=content,
+                summary_en=summary,
+                summary_zh=summary,
+                source_url=entry.link,
+                is_collected=True,
+                collection_status='pending_translation',
+                publish_date=datetime(*entry.published_parsed[:6]) if hasattr(entry, 'published_parsed') and entry.published_parsed else datetime.utcnow(),
+                author=entry.get('author', 'Unknown')
+            )
+            db.session.add(article)
+            db.session.flush()
+
+            translate_article(article, 'both')
+            
+            existing_after_translation = Article.query.filter(
+                Article.id != article.id,
+                ((Article.title_en == article.title_en) | (Article.title_zh == article.title_zh))
+            ).first()
+            
+            if existing_after_translation:
+                logger.info(f'Article title after translation already exists, deleting: {article.title_zh[:30] if article.title_zh else article.title_en[:30]}...')
+                db.session.delete(article)
+                db.session.commit()
                 continue
             
-            try:
-                content = entry.get('content', [{}])[0].get('value') if entry.get('content') else entry.get('description', '')
+            article.collection_status = 'completed'
+
+            articles_collected += 1
+            logger.info(f'采集并翻译文章: {title[:30]}...')
+        except Exception as e:
+            logger.error(f'Error processing RSS entry: {str(e)}')
+            continue
+
+    db.session.commit()
+    return articles_collected
+
+def _collect_from_api(source):
+    from translation_service import translate_article
+
+    config = json.loads(source.config) if source.config else {}
+    response = requests.get(source.url, headers=config.get('headers', {}))
+    response.raise_for_status()
+
+    data = response.json()
+    articles_data = data if isinstance(data, list) else data.get('articles', [])
+    articles_collected = 0
+
+    for item in articles_data[:20]:
+        existing_article = Article.query.filter_by(source_url=item.get('url')).first()
+        if existing_article:
+            continue
+
+        title = item.get('title', '')
+        existing_by_title = Article.query.filter(
+            (Article.title_en == title) | (Article.title_zh == title)
+        ).first()
+        if existing_by_title:
+            logger.info(f'Article with title already exists, skipping: {title[:30]}...')
+            continue
+
+        try:
+            content = item.get('content', '')
+            summary = item.get('summary', '')[:500]
+
+            article = Article(
+                title_en=title,
+                title_zh=title,
+                content_en=content,
+                content_zh=content,
+                summary_en=summary,
+                summary_zh=summary,
+                source_url=item.get('url'),
+                is_collected=True,
+                collection_status='pending_translation',
+                publish_date=datetime.fromisoformat(item.get('publish_date')) if item.get('publish_date') else datetime.utcnow(),
+                author=item.get('author', 'Unknown')
+            )
+            db.session.add(article)
+            db.session.flush()
+
+            translate_article(article, 'both')
+            
+            existing_after_translation = Article.query.filter(
+                Article.id != article.id,
+                ((Article.title_en == article.title_en) | (Article.title_zh == article.title_zh))
+            ).first()
+            
+            if existing_after_translation:
+                logger.info(f'Article title after translation already exists, deleting: {article.title_zh[:30] if article.title_zh else article.title_en[:30]}...')
+                db.session.delete(article)
+                db.session.commit()
+                continue
+            
+            article.collection_status = 'completed'
+
+            articles_collected += 1
+            logger.info(f'采集并翻译API文章: {title[:30]}...')
+        except Exception as e:
+            logger.error(f'Error processing API item: {str(e)}')
+            continue
+
+    db.session.commit()
+    return articles_collected
+
+def _collect_from_web(source):
+    from translation_service import translate_article
+
+    config = json.loads(source.config) if source.config else {}
+    response = requests.get(source.url)
+    response.raise_for_status()
+
+    soup = BeautifulSoup(response.text, 'html.parser')
+    articles_collected = 0
+
+    article_links = soup.select(config.get('article_selector', 'a'))
+
+    for link in article_links[:20]:
+        url = link.get('href')
+        if not url:
+            continue
+
+        if not url.startswith('http'):
+            url = source.url.rsplit('/', 1)[0] + '/' + url.lstrip('/')
+
+        existing_article = Article.query.filter_by(source_url=url).first()
+        if existing_article:
+            continue
+
+        try:
+            article_response = requests.get(url)
+            article_soup = BeautifulSoup(article_response.text, 'html.parser')
+
+            title_elem = article_soup.select_one(config.get('title_selector', 'h1'))
+            content_elem = article_soup.select_one(config.get('content_selector', 'article'))
+
+            if title_elem and content_elem:
+                title = title_elem.get_text(strip=True)
                 
+                existing_by_title = Article.query.filter(
+                    (Article.title_en == title) | (Article.title_zh == title)
+                ).first()
+                if existing_by_title:
+                    logger.info(f'Article with title already exists, skipping: {title[:30]}...')
+                    continue
+                
+                content = str(content_elem)
+                summary = content_elem.get_text(strip=True)[:500]
+
                 article = Article(
-                    title_en=entry.get('title', ''),
-                    title_zh=entry.get('title', ''),
+                    title_en=title,
+                    title_zh=title,
                     content_en=content,
                     content_zh=content,
-                    summary_en=entry.get('summary', '')[:500],
-                    summary_zh=entry.get('summary', '')[:500],
-                    source_url=entry.link,
+                    summary_en=summary,
+                    summary_zh=summary,
+                    source_url=url,
                     is_collected=True,
-                    collection_status='completed',
-                    publish_date=datetime(*entry.published_parsed[:6]) if hasattr(entry, 'published_parsed') and entry.published_parsed else datetime.utcnow(),
-                    author=entry.get('author', 'Unknown')
+                    collection_status='pending_translation',
+                    publish_date=datetime.utcnow(),
+                    author='Unknown'
                 )
                 db.session.add(article)
-                articles_collected += 1
-            except Exception as e:
-                logger.error(f'Error processing RSS entry: {str(e)}')
-                continue
-        
-        db.session.commit()
-        return articles_collected
-    
-    def _collect_from_api(self, source):
-        config = json.loads(source.config) if source.config else {}
-        response = requests.get(source.url, headers=config.get('headers', {}))
-        response.raise_for_status()
-        
-        data = response.json()
-        articles_data = data if isinstance(data, list) else data.get('articles', [])
-        articles_collected = 0
-        
-        for item in articles_data[:20]:
-            existing_article = Article.query.filter_by(source_url=item.get('url')).first()
-            if existing_article:
-                continue
-            
-            try:
-                article = Article(
-                    title_en=item.get('title', ''),
-                    title_zh=item.get('title', ''),
-                    content_en=item.get('content', ''),
-                    content_zh=item.get('content', ''),
-                    summary_en=item.get('summary', '')[:500],
-                    summary_zh=item.get('summary', '')[:500],
-                    source_url=item.get('url'),
-                    is_collected=True,
-                    collection_status='completed',
-                    publish_date=datetime.fromisoformat(item.get('publish_date')) if item.get('publish_date') else datetime.utcnow(),
-                    author=item.get('author', 'Unknown')
-                )
-                db.session.add(article)
-                articles_collected += 1
-            except Exception as e:
-                logger.error(f'Error processing API item: {str(e)}')
-                continue
-        
-        db.session.commit()
-        return articles_collected
-    
-    def _collect_from_web(self, source):
-        config = json.loads(source.config) if source.config else {}
-        response = requests.get(source.url)
-        response.raise_for_status()
-        
-        soup = BeautifulSoup(response.text, 'html.parser')
-        articles_collected = 0
-        
-        article_links = soup.select(config.get('article_selector', 'a'))
-        
-        for link in article_links[:20]:
-            url = link.get('href')
-            if not url:
-                continue
-            
-            if not url.startswith('http'):
-                url = source.url.rsplit('/', 1)[0] + '/' + url.lstrip('/')
-            
-            existing_article = Article.query.filter_by(source_url=url).first()
-            if existing_article:
-                continue
-            
-            try:
-                article_response = requests.get(url)
-                article_soup = BeautifulSoup(article_response.text, 'html.parser')
+                db.session.flush()
+
+                translate_article(article, 'both')
                 
-                title = article_soup.select_one(config.get('title_selector', 'h1'))
-                content = article_soup.select_one(config.get('content_selector', 'article'))
+                existing_after_translation = Article.query.filter(
+                    Article.id != article.id,
+                    ((Article.title_en == article.title_en) | (Article.title_zh == article.title_zh))
+                ).first()
                 
-                if title and content:
-                    article = Article(
-                        title_en=title.get_text(strip=True),
-                        title_zh=title.get_text(strip=True),
-                        content_en=str(content),
-                        content_zh=str(content),
-                        summary_en=content.get_text(strip=True)[:500],
-                        summary_zh=content.get_text(strip=True)[:500],
-                        source_url=url,
-                        is_collected=True,
-                        collection_status='completed',
-                        publish_date=datetime.utcnow(),
-                        author='Unknown'
-                    )
-                    db.session.add(article)
-                    articles_collected += 1
-            except Exception as e:
-                logger.error(f'Error processing web article: {str(e)}')
-                continue
-        
-        db.session.commit()
-        return articles_collected
+                if existing_after_translation:
+                    logger.info(f'Article title after translation already exists, deleting: {article.title_zh[:30] if article.title_zh else article.title_en[:30]}...')
+                    db.session.delete(article)
+                    db.session.commit()
+                    continue
+                
+                article.collection_status = 'completed'
+
+                articles_collected += 1
+                logger.info(f'采集并翻译Web文章: {title[:30]}...')
+        except Exception as e:
+            logger.error(f'Error processing web article: {str(e)}')
+            continue
+
+    db.session.commit()
+    return articles_collected
 
 @admin_ns.route('/collection-tasks')
 class AdminCollectionTaskList(Resource):
@@ -802,9 +936,334 @@ class PublicAdvertisementClick(Resource):
         db.session.commit()
         return {'success': True}
 
+# 创建后台调度器
+scheduler = BackgroundScheduler()
+
+# 配置每天凌晨1点执行采集任务
+scheduler.add_job(
+    func=collect_all_sources,
+    trigger=CronTrigger(hour=1, minute=0),  # 每天凌晨1点执行
+    id='collect_all_sources',
+    name='Collect articles from all active sources',
+    replace_existing=True,
+    misfire_grace_time=3600  # 允许1小时的延迟
+)
+
+# 配置每天晚上10点执行AI重写任务
+scheduler.add_job(
+    func=daily_rewrite_task,
+    trigger=CronTrigger(hour=22, minute=0),  # 每天晚上10点执行
+    id='daily_ai_rewrite',
+    name='Daily AI article rewrite',
+    replace_existing=True,
+    misfire_grace_time=3600  # 允许1小时的延迟
+)
+
+# 配置每天晚上9点更新热点关键词
+scheduler.add_job(
+    func=update_trending_keywords,
+    trigger=CronTrigger(hour=21, minute=0),  # 每天晚上9点执行
+    id='update_trending_keywords',
+    name='Update trending keywords',
+    replace_existing=True,
+    misfire_grace_time=3600  # 允许1小时的延迟
+)
+
+# 配置每天凌晨2点执行批量翻译任务
+from translation_service import batch_translate_pending_articles
+scheduler.add_job(
+    func=batch_translate_pending_articles,
+    trigger=CronTrigger(hour=2, minute=0),  # 每天凌晨2点执行
+    id='batch_translate_articles',
+    name='Batch translate pending articles',
+    replace_existing=True,
+    misfire_grace_time=3600  # 允许1小时的延迟
+)
+
+# 翻译API端点
+translation_model = api.model('Translation', {
+    'text': fields.String(required=True, description='要翻译的文本'),
+    'source_lang': fields.String(required=True, description='源语言 (zh/en)'),
+    'target_lang': fields.String(required=True, description='目标语言 (zh/en)'),
+})
+
+@admin_ns.route('/translate')
+class AdminTranslate(Resource):
+    @admin_ns.expect(translation_model)
+    def post(self):
+        from translation_service import translate_with_ai
+        data = request.json
+        text = data.get('text', '')
+        source_lang = data.get('source_lang', 'zh')
+        target_lang = data.get('target_lang', 'en')
+
+        if not text:
+            return {'success': False, 'message': 'Text is required'}, 400
+
+        translated = translate_with_ai(text, source_lang, target_lang)
+
+        if translated:
+            return {
+                'success': True,
+                'data': {
+                    'original': text,
+                    'translated': translated,
+                    'source_lang': source_lang,
+                    'target_lang': target_lang
+                }
+            }
+        else:
+            return {'success': False, 'message': 'Translation failed'}, 500
+
+@admin_ns.route('/articles/<string:id>/translate')
+class AdminArticleTranslate(Resource):
+    def post(self, id):
+        from translation_service import translate_article
+
+        article = Article.query.get_or_404(id)
+        data = request.json or {}
+        target_lang = data.get('target_lang', 'both')
+
+        success = translate_article(article, target_lang)
+
+        if success:
+            db.session.commit()
+            return {
+                'success': True,
+                'message': 'Article translated successfully',
+                'data': {
+                    'id': article.id,
+                    'title_en': article.title_en,
+                    'title_zh': article.title_zh
+                }
+            }
+        else:
+            return {'success': False, 'message': 'Translation failed'}, 500
+
+# AI重写API端点
+rewrite_model = api.model('Rewrite', {
+    'lang': fields.String(description='语言 (zh/en)', default='zh'),
+})
+
+@admin_ns.route('/articles/<string:id>/rewrite')
+class AdminArticleRewrite(Resource):
+    @admin_ns.expect(rewrite_model)
+    def post(self, id):
+        from scheduler import rewrite_article_with_ai
+
+        article = Article.query.get_or_404(id)
+        data = request.json or {}
+        lang = data.get('lang', 'zh')
+
+        success = rewrite_article_with_ai(article, lang)
+
+        if success:
+            article.is_ai_rewritten = True
+            article.ai_rewrite_count = (article.ai_rewrite_count or 0) + 1
+            article.ai_rewrite_date = datetime.utcnow()
+            db.session.commit()
+            return {
+                'success': True,
+                'message': 'Article rewritten successfully',
+                'data': {
+                    'id': article.id,
+                    'title_en': article.title_en,
+                    'title_zh': article.title_zh,
+                    'summary_en': article.summary_en,
+                    'summary_zh': article.summary_zh
+                }
+            }
+        else:
+            return {'success': False, 'message': 'Rewrite failed'}, 500
+
+@admin_ns.route('/rewrite/batch')
+class AdminBatchRewrite(Resource):
+    def post(self):
+        from scheduler import daily_rewrite_task
+
+        try:
+            daily_rewrite_task()
+            return {
+                'success': True,
+                'message': 'Batch rewrite task completed'
+            }
+        except Exception as e:
+            logger.error(f'Batch rewrite failed: {e}')
+            return {'success': False, 'message': str(e)}, 500
+
+@admin_ns.route('/rewrite/status')
+class AdminRewriteStatus(Resource):
+    def get(self):
+        """获取AI重写任务状态"""
+        from datetime import date
+        
+        try:
+            today = datetime.utcnow().date()
+            
+            total_articles = Article.query.filter(
+                Article.publish_date >= datetime.utcnow() - timedelta(days=30)
+            ).count()
+            
+            rewritten_today = Article.query.filter(
+                Article.publish_date >= datetime.utcnow() - timedelta(days=30),
+                Article.ai_rewrite_date >= datetime.combine(today, datetime.min.time())
+            ).count()
+            
+            pending_rewrite = Article.query.filter(
+                Article.publish_date >= datetime.utcnow() - timedelta(days=30),
+                db.or_(
+                    Article.ai_rewrite_date == None,
+                    Article.ai_rewrite_date < datetime.combine(today, datetime.min.time())
+                )
+            ).count()
+            
+            recent_rewrites = Article.query.filter(
+                Article.ai_rewrite_date >= datetime.utcnow() - timedelta(hours=24)
+            ).order_by(Article.ai_rewrite_date.desc()).limit(10).all()
+            
+            return {
+                'success': True,
+                'data': {
+                    'total_articles': total_articles,
+                    'rewritten_today': rewritten_today,
+                    'pending_rewrite': pending_rewrite,
+                    'recent_rewrites': [
+                        {
+                            'id': a.id,
+                            'title': a.title_zh or a.title_en or a.title,
+                            'rewrite_count': a.ai_rewrite_count,
+                            'rewrite_date': a.ai_rewrite_date.isoformat() if a.ai_rewrite_date else None,
+                            'content_length': len(a.content_zh) if a.content_zh else 0
+                        } for a in recent_rewrites
+                    ]
+                }
+            }
+        except Exception as e:
+            logger.error(f'Failed to get rewrite status: {e}')
+            return {'success': False, 'message': str(e)}, 500
+
 if __name__ == '__main__':
     with app.app_context():
-        # 先删除所有表，然后重新创建，确保表结构与模型定义一致
-        db.drop_all()
-        db.create_all()
-    app.run(host='0.0.0.0', port=Config.PORT, debug=True)
+        # 不再每次启动时删除表，保留现有数据
+        # db.drop_all()
+        # db.create_all()
+        try:
+            db.create_all()
+        except Exception as e:
+            logger.warning(f'Tables might already exist: {e}')
+        
+        # 跳过初始化默认分类和文章，直接使用现有数据
+        # 初始化默认分类
+        # default_categories = [
+        #     {'name': '营养健康', 'slug': 'nutrition-health'},
+        #     {'name': '运动健身', 'slug': 'fitness-exercise'},
+        #     {'name': '心理健康', 'slug': 'mental-health'},
+        #     {'name': '疾病预防', 'slug': 'disease-prevention'},
+        #     {'name': '健康科技', 'slug': 'health-technology'}
+        # ]
+        
+        # for cat_data in default_categories:
+        #     category = Category(
+        #         name=cat_data['name'],
+        #         slug=cat_data['slug']
+        #     )
+        #     db.session.add(category)
+        
+        # db.session.commit()
+        
+        # 跳过初始化默认文章
+        default_articles = [
+            {
+                'title_en': 'The Importance of a Balanced Diet',
+                'title_zh': '均衡饮食的重要性',
+                'content_en': 'A balanced diet is essential for maintaining good health. It provides the body with the necessary nutrients, vitamins, and minerals needed for optimal functioning. A balanced diet includes a variety of foods from all food groups, including fruits, vegetables, whole grains, lean proteins, and healthy fats.',
+                'content_zh': '均衡饮食对保持健康至关重要。它为身体提供必要的营养、维生素和矿物质，以实现最佳功能。均衡饮食包括来自所有食物组的各种食物，包括水果、蔬菜、全谷物、瘦肉蛋白和健康脂肪。',
+                'summary_en': 'Learn about the importance of a balanced diet for maintaining good health.',
+                'summary_zh': '了解均衡饮食对保持健康的重要性。',
+                'category_id': 1,
+                'author': 'Health Expert',
+                'publish_date': datetime.utcnow()
+            },
+            {
+                'title_en': 'How to Stay Active and Fit',
+                'title_zh': '如何保持活跃和健康',
+                'content_en': 'Regular physical activity is crucial for maintaining a healthy lifestyle. It helps to improve cardiovascular health, strengthen muscles and bones, and boost mood and energy levels. Aim for at least 150 minutes of moderate-intensity exercise per week.',
+                'content_zh': '定期体育活动对维持健康生活方式至关重要。它有助于改善心血管健康，增强肌肉和骨骼，提高情绪和能量水平。目标是每周至少进行150分钟的中等强度运动。',
+                'summary_en': 'Discover tips for staying active and maintaining fitness.',
+                'summary_zh': '发现保持活跃和维持健康的技巧。',
+                'category_id': 2,
+                'author': 'Fitness Trainer',
+                'publish_date': datetime.utcnow()
+            },
+            {
+                'title_en': 'Managing Stress for Better Mental Health',
+                'title_zh': '管理压力以改善心理健康',
+                'content_en': 'Stress is a normal part of life, but excessive stress can have negative effects on mental and physical health. Learning to manage stress through techniques such as meditation, deep breathing, and regular exercise can help improve overall well-being.',
+                'content_zh': '压力是生活的正常部分，但过度压力会对心理和身体健康产生负面影响。通过冥想、深呼吸和定期运动等技术学习管理压力，可以帮助改善整体健康。',
+                'summary_en': 'Explore strategies for managing stress and improving mental health.',
+                'summary_zh': '探索管理压力和改善心理健康的策略。',
+                'category_id': 3,
+                'author': 'Mental Health Professional',
+                'publish_date': datetime.utcnow()
+            },
+            {
+                'title_en': 'Preventing Common Diseases',
+                'title_zh': '预防常见疾病',
+                'content_en': 'Prevention is better than cure when it comes to many common diseases. Simple lifestyle changes such as regular exercise, a healthy diet, adequate sleep, and regular check-ups can help prevent many common health conditions.',
+                'content_zh': '对于许多常见疾病，预防胜于治疗。简单的生活方式改变，如定期运动、健康饮食、充足睡眠和定期检查，可以帮助预防许多常见健康状况。',
+                'summary_en': 'Learn about preventive measures for common diseases.',
+                'summary_zh': '了解常见疾病的预防措施。',
+                'category_id': 4,
+                'author': 'Medical Doctor',
+                'publish_date': datetime.utcnow()
+            },
+            {
+                'title_en': 'Latest Advances in Health Technology',
+                'title_zh': '健康科技的最新进展',
+                'content_en': 'Health technology is rapidly evolving, with new innovations that can help improve health outcomes. From wearable devices that track health metrics to telemedicine services that provide remote care, technology is transforming the healthcare landscape.',
+                'content_zh': '健康科技正在快速发展，新的创新可以帮助改善健康结果。从跟踪健康指标的可穿戴设备到提供远程护理的远程医疗服务，技术正在改变医疗保健格局。',
+                'summary_en': 'Discover the latest advances in health technology.',
+                'summary_zh': '发现健康科技的最新进展。',
+                'category_id': 5,
+                'author': 'Health Tech Expert',
+                'publish_date': datetime.utcnow()
+            }
+        ]
+        
+        for article_data in default_articles:
+            article = Article(
+                title_en=article_data['title_en'],
+                title_zh=article_data['title_zh'],
+                content_en=article_data['content_en'],
+                content_zh=article_data['content_zh'],
+                summary_en=article_data['summary_en'],
+                summary_zh=article_data['summary_zh'],
+                category_id=article_data['category_id'],
+                author=article_data['author'],
+                publish_date=article_data['publish_date'],
+                view_count=0,
+                like_count=0,
+                share_count=0
+            )
+            db.session.add(article)
+        
+        db.session.commit()
+        
+        # 启动调度器
+        scheduler.start()
+        logger.info('Scheduled task initialized: Collect articles from all active sources at 1:00 AM daily')
+    
+    @app.route('/health', methods=['GET'])
+    def health_check():
+        return jsonify({
+            'status': 'healthy',
+            'service': 'content-service',
+            'version': '1.0.0'
+        })
+    
+    try:
+        app.run(host='0.0.0.0', port=Config.PORT, debug=True)
+    finally:
+        # 关闭调度器
+        scheduler.shutdown()
+        logger.info('Scheduled task stopped')

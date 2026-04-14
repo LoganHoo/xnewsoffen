@@ -6,21 +6,12 @@ describe('Type Definitions', () => {
       id: 1,
       title: 'Test Article',
       summary: 'Test Summary',
-      content: 'Test Content',
+      viewCount: 100,
       author: 'Test Author',
-      authorAvatar: 'https://example.com/avatar.jpg',
-      categoryId: 1,
-      categoryName: 'Test Category',
-      imageUrl: 'https://example.com/image.jpg',
+      coverImage: 'https://example.com/image.jpg',
       publishDate: '2024-01-01',
-      sourceUrl: 'https://example.com/source',
-      readingTime: 5,
-      views: 100,
-      likes: 10,
-      isFeatured: true,
-      tags: ['test', 'health'],
-      createdAt: '2024-01-01T00:00:00Z',
-      updatedAt: '2024-01-01T00:00:00Z'
+      content: 'Test Content',
+      likeCount: 10
     };
     expect(article).toBeDefined();
     expect(article.id).toBe(1);
@@ -30,31 +21,24 @@ describe('Type Definitions', () => {
   it('should have valid Category type structure', () => {
     const category: Category = {
       id: 1,
-      name: 'Test Category',
-      slug: 'test-category',
-      description: 'Test Description',
-      icon: 'heart',
-      color: '#ff0000',
-      articleCount: 10,
-      createdAt: '2024-01-01T00:00:00Z',
-      updatedAt: '2024-01-01T00:00:00Z'
+      name_en: 'Test Category',
+      name_zh: '测试分类',
+      slug: 'test-category'
     };
     expect(category).toBeDefined();
     expect(category.id).toBe(1);
-    expect(category.name).toBe('Test Category');
+    expect(category.name_en).toBe('Test Category');
+    expect(category.name_zh).toBe('测试分类');
   });
 
   it('should have valid SearchResult type structure', () => {
     const searchResult: SearchResult = {
-      id: 1,
-      title: 'Test Result',
-      summary: 'Test Summary',
-      categoryName: 'Test Category',
-      publishDate: '2024-01-01',
-      score: 0.95
+      query: 'test query',
+      count: 5,
+      articles: []
     };
     expect(searchResult).toBeDefined();
-    expect(searchResult.id).toBe(1);
-    expect(searchResult.score).toBe(0.95);
+    expect(searchResult.query).toBe('test query');
+    expect(searchResult.count).toBe(5);
   });
 });

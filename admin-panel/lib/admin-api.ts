@@ -24,6 +24,10 @@ export interface Article {
   source_url?: string;
   is_collected?: boolean;
   collection_status?: string;
+  status?: string;
+  category?: {
+    name_zh: string;
+  };
 }
 
 export interface Category {
@@ -32,6 +36,7 @@ export interface Category {
   name_en: string;
   name_zh: string;
   slug: string;
+  description?: string;
 }
 
 export interface ArticleSource {
@@ -258,6 +263,52 @@ class AdminApi {
   async deleteAdvertisement(id: number): Promise<void> {
     return this.request(`/admin/advertisements/${id}`, {
       method: 'DELETE',
+    });
+  }
+
+  async translateArticle(id: number | string, targetLang: string = 'both'): Promise<{
+    id: string;
+    title_en: string;
+    title_zh: string;
+  }> {
+    return this.request(`/admin/articles/${id}/translate`, {
+      method: 'POST',
+      body: JSON.stringify({ target_lang: targetLang }),
+    });
+  }
+
+  async translateText(text: string, sourceLang: string, targetLang: string): Promise<{
+    original: string;
+    translated: string;
+    source_lang: string;
+    target_lang: string;
+  }> {
+    return this.request('/admin/translate', {
+      method: 'POST',
+      body: JSON.stringify({
+        text,
+        source_lang: sourceLang,
+        target_lang: targetLang,
+      }),
+    });
+  }
+
+  async rewriteArticle(id: number | string, lang: string = 'zh'): Promise<{
+    id: string;
+    title_en: string;
+    title_zh: string;
+    summary_en: string;
+    summary_zh: string;
+  }> {
+    return this.request(`/admin/articles/${id}/rewrite`, {
+      method: 'POST',
+      body: JSON.stringify({ lang }),
+    });
+  }
+
+  async batchRewrite(): Promise<{ message: string }> {
+    return this.request('/admin/rewrite/batch', {
+      method: 'POST',
     });
   }
 }

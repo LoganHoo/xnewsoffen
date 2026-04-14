@@ -1,214 +1,144 @@
 version: '3.8'
 
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: health-news-mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: health_news
-    volumes:
-      - mysql-data:/var/lib/mysql
-    ports:
-      - "3307:3306"
-    networks:
-      - health-news-network
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  redis:
-    image: redis:7.0-alpine
-    container_name: health-news-redis
-    volumes:
-      - redis-data:/data
-    ports:
-      - "6380:6379"
-    networks:
-      - health-news-network
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   content-service:
     build:
       context: ./services/content-service
       dockerfile: Dockerfile
-    container_name: health-news-content-service
-    environment:
-      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
-      REDIS_URL: redis://redis:6379/0
-      FLASK_DEBUG: 1
+    container_name: health-content-service
     ports:
       - "5001:5001"
-    volumes:
-      - ./services/content-service:/app
-    depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - health-news-network
-    restart: on-failure:5
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5001/api/v1/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-
-  user-service:
-    build:
-      context: ./services/user-service
-      dockerfile: Dockerfile
-    container_name: health-news-user-service
     environment:
-      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
-      REDIS_URL: redis://redis:6379/0
-      FLASK_DEBUG: 1
-    ports:
-      - "5006:5002"
+      - CONTENT_SERVICE_PORT=5001
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=nextai
+      - DB_PASSWORD=100200
+      - DB_NAME=quantdb
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=100200
     volumes:
-      - ./services/user-service:/app
+      - ./logs/content-service:/var/log/content-service
     depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+      - mysql
+      - redis
+    restart: unless-stopped
     networks:
-      - health-news-network
-    restart: on-failure:5
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5002/api/v1/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+      - health-network
+
+  ai-service:
+    build:
+      context: ./services/ai-service
+      dockerfile: Dockerfile
+    container_name: health-ai-service
+    ports:
+      - "5002:5002"
+    environment:
+      - AI_SERVICE_PORT=5002
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENVIRONMENT=${PINECONE_ENVIRONMENT:-gcp-starter}
+      - PINECONE_INDEX=${PINECONE_INDEX:-health-articles}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./logs/ai-service:/var/log/ai-service
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - health-network
 
   search-service:
     build:
       context: ./services/search-service
       dockerfile: Dockerfile
-    container_name: health-news-search-service
-    environment:
-      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
-      REDIS_URL: redis://redis:6379/0
-      FLASK_DEBUG: 1
+    container_name: health-search-service
     ports:
       - "5003:5003"
-    volumes:
-      - ./services/search-service:/app
-    depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - health-news-network
-    restart: on-failure:5
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5003/api/v1/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-
-  recommendation-service:
-    build:
-      context: ./services/recommendation-service
-      dockerfile: Dockerfile
-    container_name: health-news-recommendation-service
     environment:
-      DATABASE_URL: mysql+pymysql://root:root@mysql:3306/health_news
-      REDIS_URL: redis://redis:6379/0
-      FLASK_DEBUG: 1
-    ports:
-      - "5004:5004"
+      - SEARCH_SERVICE_PORT=5003
+      - TYPESENSE_API_KEY=${TYPESENSE_API_KEY:-xyz}
+      - TYPESENSE_HOST=typesense
+      - TYPESENSE_PORT=8108
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
     volumes:
-      - ./services/recommendation-service:/app
+      - ./logs/search-service:/var/log/search-service
     depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
+      - redis
+      - typesense
+    restart: unless-stopped
     networks:
-      - health-news-network
-    restart: on-failure:5
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5004/api/v1/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+      - health-network
 
-  api-gateway:
-    build:
-      context: ./services/api-gateway
-      dockerfile: Dockerfile
-    container_name: health-news-api-gateway
-    environment:
-      CONTENT_SERVICE_URL: http://content-service:5001
-      USER_SERVICE_URL: http://user-service:5002
-      SEARCH_SERVICE_URL: http://search-service:5003
-      RECOMMENDATION_SERVICE_URL: http://recommendation-service:5004
-      API_GATEWAY_PORT: 5005
-      FLASK_DEBUG: 1
+  mysql:
+    image: mysql:8.0
+    container_name: health-mysql
     ports:
-      - "5005:5005"
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=quantdb
+      - MYSQL_USER=nextai
+      - MYSQL_PASSWORD=100200
     volumes:
-      - ./services/api-gateway:/app
+      - mysql-data:/var/lib/mysql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    networks:
+      - health-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: health-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - health-network
+
+  typesense:
+    image: typesense/typesense:0.24.0
+    container_name: health-typesense
+    ports:
+      - "8108:8108"
+    environment:
+      - TYPESENSE_API_KEY=xyz
+      - TYPESENSE_DATA_DIR=/data
+    volumes:
+      - typesense-data:/data
+    restart: unless-stopped
+    networks:
+      - health-network
+
+  admin-panel:
+    build:
+      context: ./admin-panel
+      dockerfile: Dockerfile
+    container_name: health-admin-panel
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://content-service:5001
+      - NEXT_PUBLIC_AI_SERVICE_URL=http://ai-service:5002
+      - NEXT_PUBLIC_SEARCH_SERVICE_URL=http://search-service:5003
     depends_on:
       - content-service
-      - user-service
+      - ai-service
       - search-service
-      - recommendation-service
+    restart: unless-stopped
     networks:
-      - health-news-network
-    restart: on-failure:5
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5005/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: health-news-frontend
-    environment:
-      WATCHPACK_POLLING: "true"
-      NEXT_PUBLIC_API_URL: "http://localhost:5005"
-      NEXT_PUBLIC_DOCKER_ENV: "true"
-    ports:
-      - "3001:3000"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    depends_on:
-      - content-service
-      - search-service
-      - recommendation-service
-    networks:
-      - health-news-network
-    restart: on-failure:5
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
+      - health-network
 
 volumes:
   mysql-data:
   redis-data:
+  typesense-data:
 
 networks:
-  health-news-network:
+  health-network:
     driver: bridge

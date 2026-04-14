@@ -1,0 +1,483 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - img [ref=e7]
+          - generic [ref=e9]: HealthPulse
+        - generic [ref=e10]:
+          - link "Home" [ref=e11] [cursor=pointer]:
+            - /url: /en
+          - button "Content Center" [ref=e13] [cursor=pointer]:
+            - generic [ref=e14]: Content Center
+            - img [ref=e15]
+          - button "Health Tools" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]: Health Tools
+            - img [ref=e20]
+          - link "Categories" [ref=e22] [cursor=pointer]:
+            - /url: /en/categories
+        - generic [ref=e23]:
+          - link [ref=e24] [cursor=pointer]:
+            - /url: /en/search
+            - img [ref=e25]
+          - button [ref=e28] [cursor=pointer]:
+            - img [ref=e29]
+          - button [ref=e33] [cursor=pointer]:
+            - img [ref=e34]
+          - button [ref=e38] [cursor=pointer]:
+            - img [ref=e39]
+    - generic [ref=e47]:
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - img [ref=e52]
+              - generic [ref=e54]: Your Personal Health Journey Partner
+            - heading "Take Control of Your Health, Start a Better Life" [level=1] [ref=e55]:
+              - text: Take Control of Your Health,
+              - text: Start a Better Life
+            - paragraph [ref=e56]: HealthPulse provides professional health content, practical health tools, and an active health community to help you achieve your health goals and live a better life.
+          - generic [ref=e57]:
+            - link "Start Health Assessment" [ref=e58] [cursor=pointer]:
+              - /url: /tools/health-assessment
+              - generic [ref=e59]: Start Health Assessment
+              - img [ref=e60]
+            - link "Browse Health Articles" [ref=e62] [cursor=pointer]:
+              - /url: /articles
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - img [ref=e66]
+              - generic [ref=e68]: Fitness
+            - generic [ref=e69]:
+              - img [ref=e71]
+              - generic [ref=e74]: Nutrition
+            - generic [ref=e75]:
+              - img [ref=e77]
+              - generic [ref=e85]: Mental Health
+        - generic [ref=e88]:
+          - img "Healthy Lifestyle" [ref=e89]
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - img "User 1" [ref=e93]
+              - img "User 2" [ref=e94]
+              - img "User 3" [ref=e95]
+              - img "User 4" [ref=e96]
+            - generic [ref=e97]:
+              - paragraph [ref=e98]: Join 10,000+ Health Enthusiasts
+              - paragraph [ref=e99]: Start Your Health Journey Together
+      - generic [ref=e100]:
+        - generic [ref=e101]: Scroll Down
+        - img [ref=e102]
+    - generic [ref=e106]:
+      - insertion:
+        - generic:
+          - iframe
+    - generic [ref=e108]:
+      - generic [ref=e109]:
+        - heading "Why Choose HealthPulse" [level=2] [ref=e110]
+        - paragraph [ref=e111]: We provide comprehensive health management solutions to help you achieve your health goals and live a better life
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - img [ref=e115]
+          - heading "Professional Health Content" [level=3] [ref=e117]
+          - paragraph [ref=e118]: High-quality articles and guides written by health experts, covering nutrition, exercise, mental health, and other areas
+          - link "Learn More" [ref=e119] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e120]: Learn More
+            - img [ref=e121]
+        - generic [ref=e123]:
+          - img [ref=e125]
+          - heading "Practical Health Tools" [level=3] [ref=e127]
+          - paragraph [ref=e128]: Health assessment, diet planning, exercise tracking and other tools to help you monitor and improve your health
+          - link "Learn More" [ref=e129] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e130]: Learn More
+            - img [ref=e131]
+        - generic [ref=e133]:
+          - img [ref=e135]
+          - heading "Personalized Diet Plan" [level=3] [ref=e138]
+          - paragraph [ref=e139]: Generate customized diet plans and recipe recommendations based on your health goals and dietary preferences
+          - link "Learn More" [ref=e140] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e141]: Learn More
+            - img [ref=e142]
+        - generic [ref=e144]:
+          - img [ref=e146]
+          - heading "Mental Health Support" [level=3] [ref=e154]
+          - paragraph [ref=e155]: Provide mental health assessment, stress management techniques and emotional regulation methods, focusing on your health comprehensively
+          - link "Learn More" [ref=e156] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e157]: Learn More
+            - img [ref=e158]
+        - generic [ref=e160]:
+          - img [ref=e162]
+          - heading "Active Health Community" [level=3] [ref=e167]
+          - paragraph [ref=e168]: Join health challenges, participate in Q&A discussions, share personal experiences, and interact with other health enthusiasts
+          - link "Learn More" [ref=e169] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e170]: Learn More
+            - img [ref=e171]
+        - generic [ref=e173]:
+          - img [ref=e175]
+          - heading "Expert Guidance" [level=3] [ref=e178]
+          - paragraph [ref=e179]: Get professional advice and guidance from health experts to solve your health questions
+          - link "Learn More" [ref=e180] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e181]: Learn More
+            - img [ref=e182]
+    - generic [ref=e185]:
+      - generic [ref=e186]:
+        - heading "Featured Health Articles" [level=2] [ref=e187]
+        - paragraph [ref=e188]: Browse our carefully selected health articles to get professional health knowledge and practical advice, improving your health literacy
+      - generic [ref=e189]:
+        - generic [ref=e190]:
+          - generic [ref=e191]:
+            - img "The Importance of Healthy Eating" [ref=e192]
+            - generic [ref=e193]: 2024/1/1
+          - generic [ref=e194]:
+            - heading "The Importance of Healthy Eating" [level=3] [ref=e195]
+            - paragraph [ref=e196]: Learn how to improve your quality of life through healthy eating
+            - generic [ref=e198]:
+              - generic [ref=e199]:
+                - img [ref=e200]
+                - generic [ref=e203]: 1234 阅读
+              - generic [ref=e204]:
+                - img [ref=e205]
+                - generic [ref=e207]: 2024/1/1
+            - link "阅读全文" [ref=e208] [cursor=pointer]:
+              - /url: /articles/1
+              - generic [ref=e209]: 阅读全文
+              - img [ref=e210]
+        - generic [ref=e212]:
+          - generic [ref=e213]:
+            - img "Benefits of Daily Exercise" [ref=e214]
+            - generic [ref=e215]: 2024/1/2
+          - generic [ref=e216]:
+            - heading "Benefits of Daily Exercise" [level=3] [ref=e217]
+            - paragraph [ref=e218]: Explore exercise methods suitable for different age groups
+            - generic [ref=e220]:
+              - generic [ref=e221]:
+                - img [ref=e222]
+                - generic [ref=e225]: 987 阅读
+              - generic [ref=e226]:
+                - img [ref=e227]
+                - generic [ref=e229]: 2024/1/2
+            - link "阅读全文" [ref=e230] [cursor=pointer]:
+              - /url: /articles/2
+              - generic [ref=e231]: 阅读全文
+              - img [ref=e232]
+        - generic [ref=e234]:
+          - generic [ref=e235]:
+            - img "Mental Health Management" [ref=e236]
+            - generic [ref=e237]: 2024/1/3
+          - generic [ref=e238]:
+            - heading "Mental Health Management" [level=3] [ref=e239]
+            - paragraph [ref=e240]: Learn how to maintain good mental health
+            - generic [ref=e242]:
+              - generic [ref=e243]:
+                - img [ref=e244]
+                - generic [ref=e247]: 1567 阅读
+              - generic [ref=e248]:
+                - img [ref=e249]
+                - generic [ref=e251]: 2024/1/3
+            - link "阅读全文" [ref=e252] [cursor=pointer]:
+              - /url: /articles/3
+              - generic [ref=e253]: 阅读全文
+              - img [ref=e254]
+      - link "View More Articles" [ref=e257] [cursor=pointer]:
+        - /url: /en/articles
+        - generic [ref=e258]: View More Articles
+        - img [ref=e259]
+    - generic [ref=e263]:
+      - insertion:
+        - generic:
+          - iframe
+    - generic [ref=e265]:
+      - generic [ref=e266]:
+        - heading "Practical Health Tools" [level=2] [ref=e267]
+        - paragraph [ref=e268]: Use our health tools to monitor health data, create health plans, and achieve health goals
+      - generic [ref=e269]:
+        - generic [ref=e272]:
+          - img [ref=e274]
+          - heading "Health Assessment" [level=3] [ref=e277]
+          - paragraph [ref=e278]: Assess your health status and understand potential health risks
+          - link "Use Now" [ref=e279] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e280]: Use Now
+            - img [ref=e281]
+        - generic [ref=e285]:
+          - img [ref=e287]
+          - heading "Diet Plan" [level=3] [ref=e290]
+          - paragraph [ref=e291]: Generate personalized diet plans based on your health goals
+          - link "Use Now" [ref=e292] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e293]: Use Now
+            - img [ref=e294]
+        - generic [ref=e298]:
+          - img [ref=e300]
+          - heading "Exercise Tracking" [level=3] [ref=e302]
+          - paragraph [ref=e303]: Record and analyze your exercise data to optimize exercise effects
+          - link "Use Now" [ref=e304] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e305]: Use Now
+            - img [ref=e306]
+        - generic [ref=e310]:
+          - img [ref=e312]
+          - heading "BMI Calculator" [level=3] [ref=e316]
+          - paragraph [ref=e317]: Calculate your body mass index to understand your weight status
+          - link "Use Now" [ref=e318] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e319]: Use Now
+            - img [ref=e320]
+        - generic [ref=e324]:
+          - img [ref=e326]
+          - heading "Mental Health Assessment" [level=3] [ref=e334]
+          - paragraph [ref=e335]: Assess your mental health status and get professional advice
+          - link "Use Now" [ref=e336] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e337]: Use Now
+            - img [ref=e338]
+        - generic [ref=e342]:
+          - img [ref=e344]
+          - heading "Healthy Routine" [level=3] [ref=e347]
+          - paragraph [ref=e348]: Optimize your schedule to improve sleep quality
+          - link "Use Now" [ref=e349] [cursor=pointer]:
+            - /url: /tools/health-assessment
+            - generic [ref=e350]: Use Now
+            - img [ref=e351]
+      - link "View All Tools" [ref=e354] [cursor=pointer]:
+        - /url: /tools/health-assessment
+        - generic [ref=e355]: View All Tools
+        - img [ref=e356]
+    - generic [ref=e359]:
+      - generic [ref=e360]:
+        - heading "Latest Health News" [level=2] [ref=e361]
+        - paragraph [ref=e362]: Stay updated with the latest health research, trends, and expert opinions
+      - generic [ref=e363]:
+        - generic [ref=e364]:
+          - generic [ref=e365]:
+            - img "Benefits of Adequate Sleep" [ref=e366]
+            - generic [ref=e367]: 2024/1/4
+          - generic [ref=e368]:
+            - heading "Benefits of Adequate Sleep" [level=3] [ref=e369]
+            - paragraph [ref=e370]: Understand the important impact of sleep on physical health
+            - generic [ref=e372]:
+              - generic [ref=e373]:
+                - img [ref=e374]
+                - generic [ref=e377]: 876 阅读
+              - generic [ref=e378]:
+                - img [ref=e379]
+                - generic [ref=e381]: 2024/1/4
+            - link "阅读全文" [ref=e382] [cursor=pointer]:
+              - /url: /articles/4
+              - generic [ref=e383]: 阅读全文
+              - img [ref=e384]
+        - generic [ref=e386]:
+          - generic [ref=e387]:
+            - img "Stress Management Techniques" [ref=e388]
+            - generic [ref=e389]: 2024/1/5
+          - generic [ref=e390]:
+            - heading "Stress Management Techniques" [level=3] [ref=e391]
+            - paragraph [ref=e392]: Master effective stress relief methods
+            - generic [ref=e394]:
+              - generic [ref=e395]:
+                - img [ref=e396]
+                - generic [ref=e399]: 1123 阅读
+              - generic [ref=e400]:
+                - img [ref=e401]
+                - generic [ref=e403]: 2024/1/5
+            - link "阅读全文" [ref=e404] [cursor=pointer]:
+              - /url: /articles/5
+              - generic [ref=e405]: 阅读全文
+              - img [ref=e406]
+        - generic [ref=e408]:
+          - generic [ref=e409]:
+            - img "Immune System Boosting" [ref=e410]
+            - generic [ref=e411]: 2024/1/6
+          - generic [ref=e412]:
+            - heading "Immune System Boosting" [level=3] [ref=e413]
+            - paragraph [ref=e414]: Explore natural ways to enhance immunity
+            - generic [ref=e416]:
+              - generic [ref=e417]:
+                - img [ref=e418]
+                - generic [ref=e421]: 1345 阅读
+              - generic [ref=e422]:
+                - img [ref=e423]
+                - generic [ref=e425]: 2024/1/6
+            - link "阅读全文" [ref=e426] [cursor=pointer]:
+              - /url: /articles/6
+              - generic [ref=e427]: 阅读全文
+              - img [ref=e428]
+    - generic [ref=e431]:
+      - generic [ref=e432]:
+        - heading "What Users Say" [level=2] [ref=e433]
+        - paragraph [ref=e434]: Listen to our users share their real experiences and health changes after using HealthPulse
+      - generic [ref=e435]:
+        - generic [ref=e436]:
+          - generic [ref=e437]:
+            - img [ref=e438]
+            - img [ref=e440]
+            - img [ref=e442]
+            - img [ref=e444]
+            - img [ref=e446]
+          - generic [ref=e448]:
+            - img [ref=e449]
+            - paragraph [ref=e452]: HealthPulse's health tools are very practical, especially the exercise tracking function, which helps me better guide my students in training. The platform's content is also very professional, and it's an important source for me to obtain health knowledge.
+          - generic [ref=e453]:
+            - img "Zhang Ming" [ref=e454]
+            - generic [ref=e455]:
+              - heading "Zhang Ming" [level=4] [ref=e456]
+              - paragraph [ref=e457]: Fitness Instructor
+        - generic [ref=e458]:
+          - generic [ref=e459]:
+            - img [ref=e460]
+            - img [ref=e462]
+            - img [ref=e464]
+            - img [ref=e466]
+            - img [ref=e468]
+          - generic [ref=e470]:
+            - img [ref=e471]
+            - paragraph [ref=e474]: As a nutritionist, I often recommend HealthPulse's diet plan generator to my clients. It can generate personalized diet plans based on clients' specific needs, which is very convenient and practical.
+          - generic [ref=e475]:
+            - img "Li Na" [ref=e476]
+            - generic [ref=e477]:
+              - heading "Li Na" [level=4] [ref=e478]
+              - paragraph [ref=e479]: Nutritionist
+        - generic [ref=e480]:
+          - generic [ref=e481]:
+            - img [ref=e482]
+            - img [ref=e484]
+            - img [ref=e486]
+            - img [ref=e488]
+            - img [ref=e490]
+          - generic [ref=e492]:
+            - img [ref=e493]
+            - paragraph [ref=e496]: I used to have poor health due to work pressure and frequent staying up late. Through HealthPulse's health assessment and routine adjustment suggestions, my physical condition has improved significantly and I have more energy.
+          - generic [ref=e497]:
+            - img "Wang Qiang" [ref=e498]
+            - generic [ref=e499]:
+              - heading "Wang Qiang" [level=4] [ref=e500]
+              - paragraph [ref=e501]: Software Engineer
+    - generic [ref=e504]:
+      - insertion
+    - generic [ref=e506]:
+      - generic [ref=e507]:
+        - heading "Subscribe to Health News" [level=2] [ref=e508]
+        - paragraph [ref=e509]: Regularly receive the latest health knowledge, practical advice and expert opinions to start your health journey
+      - generic [ref=e511]:
+        - generic [ref=e512]:
+          - generic [ref=e513]:
+            - generic [ref=e514]: Name
+            - textbox "Name" [ref=e515]:
+              - /placeholder: Please enter your name
+          - generic [ref=e516]:
+            - generic [ref=e517]: Email
+            - textbox "Email" [ref=e518]:
+              - /placeholder: Please enter your email
+        - generic [ref=e519]:
+          - generic [ref=e520]: Health areas you are interested in
+          - generic [ref=e521]:
+            - generic [ref=e522] [cursor=pointer]:
+              - checkbox "Nutrition Health" [ref=e523]
+              - generic [ref=e524]: Nutrition Health
+            - generic [ref=e525] [cursor=pointer]:
+              - checkbox "Fitness" [ref=e526]
+              - generic [ref=e527]: Fitness
+            - generic [ref=e528] [cursor=pointer]:
+              - checkbox "Mental Health" [ref=e529]
+              - generic [ref=e530]: Mental Health
+            - generic [ref=e531] [cursor=pointer]:
+              - checkbox "Chronic Disease Management" [ref=e532]
+              - generic [ref=e533]: Chronic Disease Management
+            - generic [ref=e534] [cursor=pointer]:
+              - checkbox "Lifestyle" [ref=e535]
+              - generic [ref=e536]: Lifestyle
+            - generic [ref=e537] [cursor=pointer]:
+              - checkbox "Health Science Popularization" [ref=e538]
+              - generic [ref=e539]: Health Science Popularization
+        - button "Subscribe Now" [ref=e540] [cursor=pointer]:
+          - generic [ref=e541]: Subscribe Now
+          - img [ref=e542]
+        - paragraph [ref=e545]: We respect your privacy and will not share your information with third parties
+    - contentinfo [ref=e546]:
+      - generic [ref=e547]:
+        - generic [ref=e548]:
+          - generic [ref=e549]:
+            - generic [ref=e550]:
+              - img [ref=e551]
+              - generic [ref=e553]: HealthPulse
+            - paragraph [ref=e554]: Your Personal Health Journey Partner
+            - generic [ref=e555]:
+              - link [ref=e556] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e557]
+              - link [ref=e559] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e560]
+              - link [ref=e562] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e563]
+              - link [ref=e565] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e566]
+          - generic [ref=e568]:
+            - heading "Quick Links" [level=3] [ref=e569]
+            - list [ref=e570]:
+              - listitem [ref=e571]:
+                - link "Home" [ref=e572] [cursor=pointer]:
+                  - /url: /en
+              - listitem [ref=e573]:
+                - link "Categories" [ref=e574] [cursor=pointer]:
+                  - /url: /en/categories
+              - listitem [ref=e575]:
+                - link "Search" [ref=e576] [cursor=pointer]:
+                  - /url: /en/search
+              - listitem [ref=e577]:
+                - link "Rumor Debunking" [ref=e578] [cursor=pointer]:
+                  - /url: /en/rumor-debunking
+          - generic [ref=e579]:
+            - heading "Health Categories" [level=3] [ref=e580]
+            - list [ref=e581]:
+              - listitem [ref=e582]:
+                - link "Nutrition Health" [ref=e583] [cursor=pointer]:
+                  - /url: /en/categories/1
+              - listitem [ref=e584]:
+                - link "Fitness" [ref=e585] [cursor=pointer]:
+                  - /url: /en/categories/2
+              - listitem [ref=e586]:
+                - link "Mental Health" [ref=e587] [cursor=pointer]:
+                  - /url: /en/categories/3
+              - listitem [ref=e588]:
+                - link "Chronic Disease Management" [ref=e589] [cursor=pointer]:
+                  - /url: /en/categories/4
+              - listitem [ref=e590]:
+                - link "Lifestyle" [ref=e591] [cursor=pointer]:
+                  - /url: /en/categories/5
+              - listitem [ref=e592]:
+                - link "Health Science Popularization" [ref=e593] [cursor=pointer]:
+                  - /url: /en/categories/6
+          - generic [ref=e594]:
+            - heading "Contact Us" [level=3] [ref=e595]
+            - list [ref=e596]:
+              - listitem [ref=e597]: "Email: info@healthpulse.com"
+              - listitem [ref=e598]: "Phone: +86 123 4567 8910"
+              - listitem [ref=e599]: "Address: Health Building, Chaoyang District, Beijing"
+            - generic [ref=e600]:
+              - heading "Subscribe to Health News" [level=4] [ref=e601]
+              - generic [ref=e602]:
+                - textbox "Your email address" [ref=e603]
+                - button "Subscribe" [ref=e604] [cursor=pointer]
+        - generic [ref=e606]:
+          - paragraph [ref=e607]: © 2024 HealthPulse. All rights reserved
+          - generic [ref=e608]:
+            - link "Privacy Policy" [ref=e609] [cursor=pointer]:
+              - /url: /en/privacy
+            - link "Terms of Service" [ref=e610] [cursor=pointer]:
+              - /url: /en/terms
+            - link "Cookie Policy" [ref=e611] [cursor=pointer]:
+              - /url: /en/cookies
+  - alert [ref=e612]
+```

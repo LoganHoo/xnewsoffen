@@ -1,0 +1,135 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - link "返回首页" [ref=e4] [cursor=pointer]:
+      - /url: /en
+      - img [ref=e5]
+      - generic [ref=e7]: 返回首页
+    - generic [ref=e8]:
+      - heading "健康资讯文章" [level=1] [ref=e9]
+      - paragraph [ref=e10]: 探索最新的健康资讯，获取专业的健康知识和生活建议
+    - generic [ref=e11]:
+      - generic [ref=e12]: 共找到 6 篇文章
+      - link "搜索文章" [ref=e13] [cursor=pointer]:
+        - /url: /en/search
+        - img [ref=e14]
+        - generic [ref=e17]: 搜索文章
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - img "健康饮食指南：如何搭配营养均衡的膳食" [ref=e21]
+          - generic [ref=e22]: 2024/1/15
+        - generic [ref=e23]:
+          - heading "健康饮食指南：如何搭配营养均衡的膳食" [level=3] [ref=e24]
+          - paragraph [ref=e25]: 了解如何搭配营养均衡的膳食，为身体提供所需的各类营养素，保持健康的生活方式。
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - img [ref=e29]
+              - generic [ref=e32]: 1234 阅读
+            - generic [ref=e33]:
+              - img [ref=e34]
+              - generic [ref=e36]: 2024/1/15
+          - link "阅读全文" [ref=e37] [cursor=pointer]:
+            - /url: /en/articles/1
+            - generic [ref=e38]: 阅读全文
+            - img [ref=e39]
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - img "科学运动：制定适合你的运动计划" [ref=e43]
+          - generic [ref=e44]: 2024/1/14
+        - generic [ref=e45]:
+          - heading "科学运动：制定适合你的运动计划" [level=3] [ref=e46]
+          - paragraph [ref=e47]: 根据个人体质和目标，制定科学的运动计划，提高身体素质，预防慢性疾病。
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - img [ref=e51]
+              - generic [ref=e54]: 2345 阅读
+            - generic [ref=e55]:
+              - img [ref=e56]
+              - generic [ref=e58]: 2024/1/14
+          - link "阅读全文" [ref=e59] [cursor=pointer]:
+            - /url: /en/articles/2
+            - generic [ref=e60]: 阅读全文
+            - img [ref=e61]
+      - generic [ref=e63]:
+        - generic [ref=e64]:
+          - img "睡眠健康：改善睡眠质量的实用方法" [ref=e65]
+          - generic [ref=e66]: 2024/1/13
+        - generic [ref=e67]:
+          - heading "睡眠健康：改善睡眠质量的实用方法" [level=3] [ref=e68]
+          - paragraph [ref=e69]: 探索改善睡眠质量的有效方法，建立健康的作息习惯，提升精神状态和工作效率。
+          - generic [ref=e71]:
+            - generic [ref=e72]:
+              - img [ref=e73]
+              - generic [ref=e76]: 1876 阅读
+            - generic [ref=e77]:
+              - img [ref=e78]
+              - generic [ref=e80]: 2024/1/13
+          - link "阅读全文" [ref=e81] [cursor=pointer]:
+            - /url: /en/articles/3
+            - generic [ref=e82]: 阅读全文
+            - img [ref=e83]
+      - generic [ref=e85]:
+        - generic [ref=e86]:
+          - img "心理健康：应对压力的有效策略" [ref=e87]
+          - generic [ref=e88]: 2024/1/12
+        - generic [ref=e89]:
+          - heading "心理健康：应对压力的有效策略" [level=3] [ref=e90]
+          - paragraph [ref=e91]: 学习应对压力的有效策略，维护心理健康，提高生活质量和幸福感。
+          - generic [ref=e93]:
+            - generic [ref=e94]:
+              - img [ref=e95]
+              - generic [ref=e98]: 3456 阅读
+            - generic [ref=e99]:
+              - img [ref=e100]
+              - generic [ref=e102]: 2024/1/12
+          - link "阅读全文" [ref=e103] [cursor=pointer]:
+            - /url: /en/articles/4
+            - generic [ref=e104]: 阅读全文
+            - img [ref=e105]
+      - generic [ref=e107]:
+        - generic [ref=e108]:
+          - img "预防疾病：常见疾病的早期症状识别" [ref=e109]
+          - generic [ref=e110]: 2024/1/11
+        - generic [ref=e111]:
+          - heading "预防疾病：常见疾病的早期症状识别" [level=3] [ref=e112]
+          - paragraph [ref=e113]: 了解常见疾病的早期症状，及时就医，提高治疗成功率，保护身体健康。
+          - generic [ref=e115]:
+            - generic [ref=e116]:
+              - img [ref=e117]
+              - generic [ref=e120]: 4321 阅读
+            - generic [ref=e121]:
+              - img [ref=e122]
+              - generic [ref=e124]: 2024/1/11
+          - link "阅读全文" [ref=e125] [cursor=pointer]:
+            - /url: /en/articles/5
+            - generic [ref=e126]: 阅读全文
+            - img [ref=e127]
+      - generic [ref=e129]:
+        - generic [ref=e130]:
+          - img "营养补充：维生素和矿物质的重要性" [ref=e131]
+          - generic [ref=e132]: 2024/1/10
+        - generic [ref=e133]:
+          - heading "营养补充：维生素和矿物质的重要性" [level=3] [ref=e134]
+          - paragraph [ref=e135]: 了解维生素和矿物质对身体的重要性，合理补充营养，维持身体正常功能。
+          - generic [ref=e137]:
+            - generic [ref=e138]:
+              - img [ref=e139]
+              - generic [ref=e142]: 987 阅读
+            - generic [ref=e143]:
+              - img [ref=e144]
+              - generic [ref=e146]: 2024/1/10
+          - link "阅读全文" [ref=e147] [cursor=pointer]:
+            - /url: /en/articles/6
+            - generic [ref=e148]: 阅读全文
+            - img [ref=e149]
+    - navigation [ref=e152]:
+      - button "上一页" [disabled] [ref=e153]
+      - button "1" [ref=e154] [cursor=pointer]
+      - button "2" [ref=e155] [cursor=pointer]
+      - button "3" [ref=e156] [cursor=pointer]
+      - button "下一页" [ref=e157] [cursor=pointer]
+  - alert [ref=e158]
+```

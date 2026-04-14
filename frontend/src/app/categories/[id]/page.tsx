@@ -83,7 +83,7 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
         <footer className="bg-white border-t border-gray-200 mt-12">
           <div className="max-w-7xl mx-auto px-4 py-8">
             <p className="text-center text-gray-600">
-              © 2026 健康资讯头条. All rights reserved.
+              © 2026 健康脉搏. All rights reserved.
             </p>
           </div>
         </footer>
@@ -171,7 +171,7 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
       <footer className="bg-white border-t border-gray-200 mt-12">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <p className="text-center text-gray-600">
-            © 2026 健康资讯头条. All rights reserved.
+            © 2026 健康脉搏. All rights reserved.
           </p>
         </div>
       </footer>

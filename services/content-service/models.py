@@ -1,25 +1,52 @@
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+import uuid as uuid_lib
 
 db = SQLAlchemy()
 
 class Category(db.Model):
     __tablename__ = 'categories'
     id = db.Column(db.Integer, primary_key=True)
-    name_en = db.Column(db.String(50), nullable=False)
-    name_zh = db.Column(db.String(50), nullable=False)
+    document_id = db.Column(db.String(255))
+    name = db.Column(db.String(255))
+    name_zh = db.Column(db.String(255))
+    name_en = db.Column(db.String(255))
     slug = db.Column(db.String(50), unique=True, nullable=False)
+    description = db.Column(db.Text)
+    created_at = db.Column(db.DateTime)
+    updated_at = db.Column(db.DateTime)
+    published_at = db.Column(db.DateTime)
+    created_by_id = db.Column(db.Integer)
+    updated_by_id = db.Column(db.Integer)
+    locale = db.Column(db.String(255))
     articles = db.relationship('Article', backref='category', lazy=True)
 
 class Article(db.Model):
     __tablename__ = 'articles'
     id = db.Column(db.Integer, primary_key=True)
-    title_en = db.Column(db.String(200), nullable=False)
-    title_zh = db.Column(db.String(200), nullable=False)
-    content_en = db.Column(db.Text, nullable=False)
-    content_zh = db.Column(db.Text, nullable=False)
+    document_id = db.Column(db.String(255))
+    title = db.Column(db.String(255))
+    content = db.Column(db.Text)
+    summary = db.Column(db.Text)
+    tags = db.Column(db.JSON)
+    seo_keywords = db.Column(db.JSON)
+    english_version = db.Column(db.Text)
+    status = db.Column(db.String(255))
+    published_at = db.Column(db.DateTime)
+    created_at = db.Column(db.DateTime)
+    updated_at = db.Column(db.DateTime)
+    created_by_id = db.Column(db.Integer)
+    updated_by_id = db.Column(db.Integer)
+    locale = db.Column(db.String(255))
+    title_en = db.Column(db.String(200), unique=True)
+    title_zh = db.Column(db.String(200), unique=True)
+    content_en = db.Column(db.Text)
+    content_zh = db.Column(db.Text)
     summary_en = db.Column(db.String(500))
     summary_zh = db.Column(db.String(500))
+    is_ai_rewritten = db.Column(db.Boolean, default=False)
+    ai_rewrite_count = db.Column(db.Integer, default=0)
+    ai_rewrite_date = db.Column(db.DateTime)
     category_id = db.Column(db.Integer, db.ForeignKey('categories.id'))
     cover_image = db.Column(db.String(255))
     author = db.Column(db.String(100))
@@ -27,10 +54,13 @@ class Article(db.Model):
     view_count = db.Column(db.Integer, default=0)
     like_count = db.Column(db.Integer, default=0)
     share_count = db.Column(db.Integer, default=0)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    source_id = db.Column(db.Integer, db.ForeignKey('article_sources.id'))
     source_url = db.Column(db.String(500))
     is_collected = db.Column(db.Boolean, default=False)
     collection_status = db.Column(db.String(20), default='pending')
+    keywords = db.Column(db.Text)
+    description = db.Column(db.Text)
+    source = db.relationship('ArticleSource', backref='articles', lazy=True)
 
 class ArticleSource(db.Model):
     __tablename__ = 'article_sources'

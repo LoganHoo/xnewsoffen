@@ -10,7 +10,7 @@ class Config:
     else:
         SQLALCHEMY_DATABASE_URI = os.getenv(
             'DATABASE_URL',
-            'mysql+pymysql://root:root@localhost:3306/health_news'
+            'mysql+pymysql://nextai:100200@49.233.10.199:3306/xoffen_db'
         )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     # 根据数据库类型设置不同的引擎选项
@@ -27,4 +27,4 @@ class Config:
             'max_overflow': 20,
         }
     REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
-    PORT = int(os.getenv('SEARCH_SERVICE_PORT', 5003))
+    PORT = int(os.getenv('PORT', os.getenv('SEARCH_SERVICE_PORT', 5003)))

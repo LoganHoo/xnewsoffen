@@ -1,116 +1,137 @@
-import { Article, Category, SearchResult, RecommendationResult } from '../../types';
-import { articleApi, categoryApi, searchServiceApi, recommendationServiceApi } from '../api';
+describe('API Configuration', () => {
+  beforeEach(() => {
+    jest.resetModules()
+  })
 
-describe('API Client Configuration Tests', () => {
-  describe('Environment Configuration', () => {
-    test('should use environment variables for API URLs', () => {
-      // Test that environment variables are properly configured
-      // This test verifies the configuration pattern
-      expect(process.env.NEXT_PUBLIC_CONTENT_API_URL || 'http://localhost:5001').toBeTruthy();
-      expect(process.env.NEXT_PUBLIC_SEARCH_API_URL || 'http://localhost:5003').toBeTruthy();
-      expect(process.env.NEXT_PUBLIC_RECOMMENDATION_API_URL || 'http://localhost:5004').toBeTruthy();
-      expect(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3002').toBeTruthy();
-    });
+  describe('API_CONFIG', () => {
+    test('reads environment variables for API URLs', () => {
+      process.env.NEXT_PUBLIC_USER_API_URL = 'http://user.example.com'
+      process.env.NEXT_PUBLIC_CONTENT_API_URL = 'http://content.example.com'
+      process.env.NEXT_PUBLIC_SEARCH_API_URL = 'http://search.example.com'
+      process.env.NEXT_PUBLIC_RECOMMENDATION_API_URL = 'http://recommendation.example.com'
+      process.env.NEXT_PUBLIC_API_GATEWAY_URL = 'http://gateway.example.com'
 
-    test('should have valid API client structure', () => {
-      // Verify API client exists
-      expect(articleApi).toBeDefined();
-      expect(categoryApi).toBeDefined();
-      expect(searchServiceApi).toBeDefined();
-      expect(recommendationServiceApi).toBeDefined();
-      
-      // Verify articleApi methods
-      expect(typeof articleApi.getArticles).toBe('function');
-      expect(typeof articleApi.getArticle).toBe('function');
-      
-      // Verify categoryApi methods
-      expect(typeof categoryApi.getCategories).toBe('function');
-      expect(typeof categoryApi.getArticlesByCategory).toBe('function');
-      
-      // Verify searchServiceApi methods
-      expect(typeof searchServiceApi.searchArticles).toBe('function');
-      
-      // Verify recommendationServiceApi methods
-      expect(typeof recommendationServiceApi.getTrending).toBe('function');
-      expect(typeof recommendationServiceApi.getLatest).toBe('function');
-    });
-  });
+      const { API_CONFIG } = require('@/config/api.config')
 
-  describe('Type Definitions', () => {
-    test('should have valid Article type structure', () => {
-      const article: Article = {
-        id: 1,
-        title: 'Test Article',
-        summary: 'Test Summary',
-        content: 'Test Content',
-        coverImage: 'test.jpg',
-        author: 'Test Author',
-        viewCount: 100,
-        publishDate: '2024-01-01',
-        categoryId: 1,
-        categoryName: 'Test Category'
-      };
-      
-      expect(article.id).toBe(1);
-      expect(article.title).toBe('Test Article');
-      expect(article.summary).toBe('Test Summary');
-      expect(article.content).toBe('Test Content');
-      expect(article.coverImage).toBe('test.jpg');
-      expect(article.author).toBe('Test Author');
-      expect(article.viewCount).toBe(100);
-      expect(article.publishDate).toBe('2024-01-01');
-      expect(article.categoryId).toBe(1);
-      expect(article.categoryName).toBe('Test Category');
-    });
+      expect(API_CONFIG.USER_API_URL).toBe('http://user.example.com')
+      expect(API_CONFIG.CONTENT_API_URL).toBe('http://content.example.com')
+      expect(API_CONFIG.SEARCH_API_URL).toBe('http://search.example.com')
+      expect(API_CONFIG.RECOMMENDATION_API_URL).toBe('http://recommendation.example.com')
+      expect(API_CONFIG.API_GATEWAY_URL).toBe('http://gateway.example.com')
+    })
 
-    test('should have valid Category type structure', () => {
-      const category: Category = {
-        id: 1,
-        name_zh: '营养健康',
-        name_en: 'Nutrition Health'
-      };
-      
-      expect(category.id).toBe(1);
-      expect(category.name_zh).toBe('营养健康');
-      expect(category.name_en).toBe('Nutrition Health');
-    });
+    test('returns undefined when environment variables are not set', () => {
+      delete process.env.NEXT_PUBLIC_USER_API_URL
+      delete process.env.NEXT_PUBLIC_CONTENT_API_URL
+      delete process.env.NEXT_PUBLIC_SEARCH_API_URL
+      delete process.env.NEXT_PUBLIC_RECOMMENDATION_API_URL
+      delete process.env.NEXT_PUBLIC_API_GATEWAY_URL
 
-    test('should have valid SearchResult type structure', () => {
-      const searchResult: SearchResult = {
-        id: 1,
-        title: 'Test Article',
-        summary: 'Test Summary',
-        coverImage: 'test.jpg',
-        publishDate: '2024-01-01',
-        score: 0.95
-      };
-      
-      expect(searchResult.id).toBe(1);
-      expect(searchResult.title).toBe('Test Article');
-      expect(searchResult.summary).toBe('Test Summary');
-      expect(searchResult.coverImage).toBe('test.jpg');
-      expect(searchResult.publishDate).toBe('2024-01-01');
-      expect(searchResult.score).toBe(0.95);
-    });
+      const { API_CONFIG } = require('@/config/api.config')
 
-    test('should have valid RecommendationResult type structure', () => {
-      const recommendationResult: RecommendationResult = {
-        id: 1,
-        title: 'Test Article',
-        summary: 'Test Summary',
-        coverImage: 'test.jpg',
-        publishDate: '2024-01-01',
-        viewCount: 100,
-        score: 0.95
-      };
+      expect(API_CONFIG.USER_API_URL).toBeUndefined()
+      expect(API_CONFIG.CONTENT_API_URL).toBeUndefined()
+      expect(API_CONFIG.SEARCH_API_URL).toBeUndefined()
+      expect(API_CONFIG.RECOMMENDATION_API_URL).toBeUndefined()
+      expect(API_CONFIG.API_GATEWAY_URL).toBeUndefined()
+    })
+  })
+
+  describe('Environment Detection', () => {
+    test('detects Docker environment', () => {
+      process.env.NEXT_PUBLIC_DOCKER_ENV = 'true'
+      const { isDocker } = require('@/config/api.config')
+      expect(isDocker).toBe(true)
+    })
+
+    test('detects non-Docker environment', () => {
+      delete process.env.NEXT_PUBLIC_DOCKER_ENV
+      const { isDocker } = require('@/config/api.config')
+      expect(isDocker).toBe(false)
+    })
+
+    test('detects production environment', () => {
+      process.env.NODE_ENV = 'production'
+      const { isProduction } = require('@/config/api.config')
+      expect(isProduction).toBe(true)
+    })
+
+    test('detects development environment', () => {
+      process.env.NODE_ENV = 'development'
+      const { isDevelopment } = require('@/config/api.config')
+      expect(isDevelopment).toBe(true)
+    })
+  })
+
+  describe('getApiUrl', () => {
+    test('returns environment URL when provided', () => {
+      const { getApiUrl } = require('@/config/api.config')
+      const url = getApiUrl('http://api.example.com', 'service', 5001)
+      expect(url).toBe('http://api.example.com')
+    })
+
+    test('returns Docker service URL in Docker environment', () => {
+      process.env.NEXT_PUBLIC_DOCKER_ENV = 'true'
+      const { getApiUrl } = require('@/config/api.config')
+      const url = getApiUrl(undefined, 'my-service', 5001)
+      expect(url).toBe('http://my-service:5001')
+    })
+
+    test('returns localhost URL in development environment', () => {
+      process.env.NODE_ENV = 'development'
+      delete process.env.NEXT_PUBLIC_DOCKER_ENV
+      const { getApiUrl } = require('@/config/api.config')
+      const url = getApiUrl(undefined, 'my-service', 5001)
+      expect(url).toBe('http://localhost:5001')
+    })
+
+    test('warns in production when URL not configured', () => {
+      const consoleSpy = jest.spyOn(console, 'warn').mockImplementation(() => {})
+      process.env.NODE_ENV = 'production'
+      delete process.env.NEXT_PUBLIC_DOCKER_ENV
+      const { getApiUrl } = require('@/config/api.config')
       
-      expect(recommendationResult.id).toBe(1);
-      expect(recommendationResult.title).toBe('Test Article');
-      expect(recommendationResult.summary).toBe('Test Summary');
-      expect(recommendationResult.coverImage).toBe('test.jpg');
-      expect(recommendationResult.publishDate).toBe('2024-01-01');
-      expect(recommendationResult.viewCount).toBe(100);
-      expect(recommendationResult.score).toBe(0.95);
-    });
-  });
-});
+      const url = getApiUrl(undefined, 'my-service', 5001)
+      
+      expect(consoleSpy).toHaveBeenCalledWith('Warning: my-service API URL not configured for production')
+      expect(url).toBe('http://my-service:5001')
+      
+      consoleSpy.mockRestore()
+    })
+  })
+
+  describe('API_URLS', () => {
+    test('generates correct URLs for all services', () => {
+      process.env.NEXT_PUBLIC_USER_API_URL = 'http://user.example.com'
+      process.env.NEXT_PUBLIC_CONTENT_API_URL = 'http://content.example.com'
+      process.env.NEXT_PUBLIC_SEARCH_API_URL = 'http://search.example.com'
+      process.env.NEXT_PUBLIC_RECOMMENDATION_API_URL = 'http://recommendation.example.com'
+      process.env.NEXT_PUBLIC_API_GATEWAY_URL = 'http://gateway.example.com'
+
+      const { API_URLS } = require('@/config/api.config')
+
+      expect(API_URLS.USER_API).toBe('http://user.example.com')
+      expect(API_URLS.CONTENT_API).toBe('http://content.example.com')
+      expect(API_URLS.SEARCH_API).toBe('http://search.example.com')
+      expect(API_URLS.RECOMMENDATION_API).toBe('http://recommendation.example.com')
+      expect(API_URLS.API_GATEWAY).toBe('http://gateway.example.com')
+    })
+
+    test('uses default ports when URLs not configured', () => {
+      delete process.env.NEXT_PUBLIC_USER_API_URL
+      delete process.env.NEXT_PUBLIC_CONTENT_API_URL
+      delete process.env.NEXT_PUBLIC_SEARCH_API_URL
+      delete process.env.NEXT_PUBLIC_RECOMMENDATION_API_URL
+      delete process.env.NEXT_PUBLIC_API_GATEWAY_URL
+      process.env.NODE_ENV = 'development'
+
+      const { API_URLS } = require('@/config/api.config')
+
+      expect(API_URLS.USER_API).toBe('http://localhost:5006')
+      expect(API_URLS.CONTENT_API).toBe('http://localhost:5001')
+      expect(API_URLS.SEARCH_API).toBe('http://localhost:5003')
+      expect(API_URLS.RECOMMENDATION_API).toBe('http://localhost:5004')
+      expect(API_URLS.API_GATEWAY).toBe('http://localhost:5005')
+    })
+  })
+})

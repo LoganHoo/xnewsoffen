@@ -1,0 +1,7 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - banner [ref=e3]
+  - main [ref=e12]
+```

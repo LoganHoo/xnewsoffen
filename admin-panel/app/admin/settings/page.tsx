@@ -127,7 +127,9 @@ export default function SettingsPage() {
   };
 
   const handleSettingsChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value, type, checked } = e.target;
+    const target = e.target as HTMLInputElement;
+    const { name, value, type } = target;
+    const checked = target.checked;
     setSettings(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value

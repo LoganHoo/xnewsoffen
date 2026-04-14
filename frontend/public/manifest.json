@@ -9,114 +9,32 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icons/icon-72x72.png",
-      "sizes": "72x72",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-128x128.png",
-      "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-144x144.png",
-      "sizes": "144x144",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-152x152.png",
-      "sizes": "152x152",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "maskable any"
-    },
-    {
-      "src": "/icons/icon-512x512.png",
+      "src": "/icons/icon-512x512.svg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "maskable any"
     }
   ],
   "categories": ["health", "fitness", "lifestyle", "medical"],
-  "screenshots": [
-    {
-      "src": "/screenshots/home.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "label": "首页"
-    },
-    {
-      "src": "/screenshots/articles.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "label": "健康文章"
-    },
-    {
-      "src": "/screenshots/tools.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "label": "健康工具"
-    }
-  ],
+
   "shortcuts": [
     {
       "name": "健康评估",
       "short_name": "评估",
       "description": "快速进行健康评估",
-      "url": "/tools/health-assessment",
-      "icons": [
-        {
-          "src": "/icons/shortcut-health.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      "url": "/tools/health-assessment"
     },
     {
       "name": "健康文章",
       "short_name": "文章",
       "description": "浏览最新健康文章",
-      "url": "/articles",
-      "icons": [
-        {
-          "src": "/icons/shortcut-articles.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      "url": "/articles"
     },
     {
       "name": "辟谣专区",
       "short_name": "辟谣",
       "description": "查看健康谣言真相",
-      "url": "/rumor-debunking",
-      "icons": [
-        {
-          "src": "/icons/shortcut-rumor.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
+      "url": "/rumor-debunking"
     }
   ],
   "related_applications": [],

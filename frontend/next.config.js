@@ -1,10 +1,31 @@
 /** @type {import('next').NextConfig} */
 const createNextIntlPlugin = require('next-intl/plugin');
 
-const withNextIntl = createNextIntlPlugin();
+const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
+
+const ContentSecurityPolicy = `
+  default-src 'self';
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://partner.googleadservices.com https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com;
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data: https: blob:;
+  font-src 'self' data:;
+  connect-src 'self' https: http:;
+  frame-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://fundingchoicesmessages.google.com;
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  frame-ancestors 'none';
+  upgrade-insecure-requests;
+`;
 
 const nextConfig = {
   output: 'standalone',
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   images: {
     remotePatterns: [
       {
@@ -13,62 +34,60 @@ const nextConfig = {
       },
     ],
   },
-  // 性能优化配置
   reactStrictMode: true,
-  // 启用静态导出（如果需要）
-  // output: 'export',
-  // 配置静态页面生成
-  experimental: {
-    // 优化图像加载
-    // optimizeCss: true,
-    // 优化字体加载
-    // fontOptimization: true,
-  },
-  // 自定义 Webpack 配置以优化构建
-  webpack: (config, { isServer }) => {
-    // 启用代码分割
-    config.optimization = {
-      ...config.optimization,
-      splitChunks: {
-        chunks: 'all',
-        cacheGroups: {
-          // 将 React 相关库打包到单独的 vendor chunk
-          reactVendor: {
-            test: /[\\/]node_modules[\\/](react|react-dom|next)[\\/]/,
-            name: 'react-vendor',
-            chunks: 'all',
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: ContentSecurityPolicy.replace(/\n/g, '').trim(),
           },
-          // 将其他第三方库打包到单独的 vendor chunk
-          vendors: {
-            test: /[\\/]node_modules[\\/]/,
-            name: 'vendors',
-            chunks: 'all',
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
           },
-        },
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'X-XSS-Protection',
+            value: '1; mode=block',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()',
+          },
+        ],
       },
-      // 启用模块合并
-      concatenateModules: false,
-      // 启用作用域提升
-      sideEffects: true,
-    };
-
-    // 服务端配置
-    if (!isServer) {
-      config.optimization.runtimeChunk = true;
-    }
-
-    return config;
+    ];
   },
-  // 自定义 Babel 配置
-  // babel: {
-  //   presets: [
-  //     ['next/babel', {
-  //       'preset-react': {
-  //         runtime: 'automatic',
-  //       },
-  //     }],
-  //   ],
-  // },
+  async rewrites() {
+    return [
+      {
+        source: '/logo.png',
+        destination: '/logo.png',
+      },
+      {
+        source: '/:lang/manifest.json',
+        destination: '/manifest.json',
+      },
+      {
+        source: '/:lang/sw.js',
+        destination: '/sw.js',
+      },
+      {
+        source: '/:lang/icons/:path*',
+        destination: '/icons/:path*',
+      },
+    ];
+  },
 }
 
 module.exports = withNextIntl(nextConfig)

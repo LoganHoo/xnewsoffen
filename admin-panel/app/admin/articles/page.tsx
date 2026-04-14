@@ -2,17 +2,19 @@
 
 import { useState, useEffect } from 'react';
 import { adminApi, Article } from '@/lib/admin-api';
-import { 
-  FileText, 
-  Search, 
-  Filter, 
-  Plus, 
-  Edit, 
-  Trash2, 
-  Check, 
-  X, 
-  ChevronLeft, 
-  ChevronRight
+import {
+  FileText,
+  Search,
+  Filter,
+  Plus,
+  Edit,
+  Trash2,
+  Check,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Languages,
+  Sparkles
 } from 'lucide-react';
 
 export default function ArticlesPage() {
@@ -80,6 +82,40 @@ export default function ArticlesPage() {
     } catch (err) {
       setError('更新文章状态失败');
       console.error('Failed to update article status:', err);
+    }
+  };
+
+  const handleTranslate = async (id: number | string) => {
+    if (!confirm('确定要翻译这篇文章吗？')) return;
+
+    try {
+      setLoading(true);
+      await adminApi.translateArticle(id, 'both');
+      loadArticles();
+      alert('翻译完成');
+    } catch (err) {
+      setError('翻译文章失败');
+      console.error('Failed to translate article:', err);
+      alert('翻译失败');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRewrite = async (id: number | string) => {
+    if (!confirm('确定要使用AI重写这篇文章吗？')) return;
+
+    try {
+      setLoading(true);
+      await adminApi.rewriteArticle(id, 'zh');
+      loadArticles();
+      alert('AI重写完成');
+    } catch (err) {
+      setError('AI重写文章失败');
+      console.error('Failed to rewrite article:', err);
+      alert('AI重写失败');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -229,12 +265,28 @@ export default function ArticlesPage() {
                     <button
                       className="text-blue-600 hover:text-blue-900 mr-3"
                       onClick={() => {/* 编辑文章 */}}
+                      title="编辑"
                     >
                       <Edit className="h-4 w-4 inline" />
                     </button>
                     <button
+                      className="text-purple-600 hover:text-purple-900 mr-3"
+                      onClick={() => handleTranslate(article.id)}
+                      title="翻译"
+                    >
+                      <Languages className="h-4 w-4 inline" />
+                    </button>
+                    <button
+                      className="text-orange-600 hover:text-orange-900 mr-3"
+                      onClick={() => handleRewrite(article.id)}
+                      title="AI重写"
+                    >
+                      <Sparkles className="h-4 w-4 inline" />
+                    </button>
+                    <button
                       className={`text-${article.collection_status === 'completed' ? 'yellow' : 'green'}-600 hover:text-${article.collection_status === 'completed' ? 'yellow' : 'green'}-900 mr-3`}
                       onClick={() => handleStatusChange(article.id, article.collection_status === 'completed' ? 'pending' : 'completed')}
+                      title={article.collection_status === 'completed' ? '标记为待处理' : '标记为已完成'}
                     >
                       {article.collection_status === 'completed' ? (
                         <X className="h-4 w-4 inline" />
@@ -245,6 +297,7 @@ export default function ArticlesPage() {
                     <button
                       className="text-red-600 hover:text-red-900"
                       onClick={() => handleDelete(article.id)}
+                      title="删除"
                     >
                       <Trash2 className="h-4 w-4 inline" />
                     </button>
